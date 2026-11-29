@@ -104,23 +104,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dFuncionarios"
-                  }
-                },
-                "Property": "Status"
-              }
-            },
-            "direction": "Descending"
-          }
-        ]
       }
     },
     "objects": {

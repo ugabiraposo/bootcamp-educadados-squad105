@@ -142,14 +142,6 @@ table 'Medidas percentuais'
 			    )
 		lineageTag: c476ca21-6137-4315-abf7-9a2360b4e083
 
-	measure 'val grupo rede %' =
-			divide(
-			    [valor bruto],
-			    [val rede],
-			    "sem meta")
-		formatString: 0%;-0%;0%
-		lineageTag: 5db24679-5427-45a7-952f-187d733d20c3
-
 	partition 'Medidas percentuais' = m
 		mode: import
 		source =
