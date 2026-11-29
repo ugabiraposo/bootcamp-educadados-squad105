@@ -11,17 +11,15 @@ table 'Medidas Venda'
 
 	measure 'Meta 2026' = ```
 			
-			var valor = CALCULATE([meta de valor], 
+			var val([meta de valor], 
 			dCalendario[ano] = 2026, 
 			OR(fMetas_valor[nivel] = "Vendedor", 
-			fMetas_valor[nivel] = "Profissional")
+			fMets_valor[nivel] = "Profissional")
 			)
 			
 			return if(not isblank(valor), valor, "sem meta")
 			```
 		lineageTag: b36394b9-5f7e-4329-a0d4-b2524be77701
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure '% do total da rede' = ```
 			
@@ -34,33 +32,9 @@ table 'Medidas Venda'
 		formatString: 0%;-0%;0%
 		lineageTag: 661d8aff-9d2e-46c3-a66d-27ac63c93008
 
-	measure '% no grupo' = ```
-			
-			VAR EhLinhaServico = ISINSCOPE(dServicos[servico])
-			VAR ValorServico = 
-			    CALCULATE(
-			        [valor bruto],
-			        USERELATIONSHIP(dGrupos_servico[codigo_grupo_servico], dServicos[codigo_grupo_servico])
-			    )
-			VAR TotalGrupo = 
-			    CALCULATE(
-			        [valor bruto],
-			        USERELATIONSHIP(dGrupos_servico[codigo_grupo_servico], dServicos[codigo_grupo_servico]),
-			        REMOVEFILTERS(dServicos)
-			    )
-			RETURN
-			    IF(
-			        EhLinhaServico,
-			        IF(
-			            NOT ISBLANK(ValorServico),
-			            DIVIDE(ValorServico, TotalGrupo)
-			        ),
-			        IF(
-			            NOT ISBLANK(TotalGrupo),
-			            1
-			        )
-			    )
-			```
+	measure '% no grupo' =
+			divide([valor bruto],
+			    CALCULATE([valor bruto], all(dServicos[codigo_grupo_servico], dServicos[servico])))
 		formatString: 0%;-0%;0%
 		lineageTag: b68db145-1486-4004-9ec0-2e5042e6d48b
 
