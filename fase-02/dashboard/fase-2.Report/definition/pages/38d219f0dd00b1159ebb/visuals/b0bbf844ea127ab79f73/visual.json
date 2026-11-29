@@ -3,10 +3,10 @@
   "name": "b0bbf844ea127ab79f73",
   "position": {
     "x": 1000,
-    "y": 195,
+    "y": 194,
     "z": 11000,
-    "height": 705.30612244897952,
-    "width": 839.75510204081627,
+    "height": 704,
+    "width": 840,
     "tabOrder": 11000
   },
   "visual": {
@@ -118,7 +118,7 @@
                 "Property": "Status"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }

@@ -1,15 +1,6 @@
 table dFuncionarios
 	lineageTag: 341ec8fe-548d-43db-986c-a634d911b0b5
 
-	column Codigo_Original
-		dataType: int64
-		formatString: 0
-		lineageTag: be8cb949-a404-454c-b128-b388a110a369
-		summarizeBy: sum
-		sourceColumn: Codigo_Original
-
-		annotation SummarizationSetBy = Automatic
-
 	column Nome
 		dataType: string
 		lineageTag: 2d412c9b-17cd-440f-a76e-920ef767c108
@@ -32,6 +23,15 @@ table dFuncionarios
 		lineageTag: a464ff6c-58a0-4518-8887-b7e41b813a11
 		summarizeBy: none
 		sourceColumn: Tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Codigo_Original
+		dataType: int64
+		formatString: 0
+		lineageTag: be8cb949-a404-454c-b128-b388a110a369
+		summarizeBy: sum
+		sourceColumn: Codigo_Original
 
 		annotation SummarizationSetBy = Automatic
 
