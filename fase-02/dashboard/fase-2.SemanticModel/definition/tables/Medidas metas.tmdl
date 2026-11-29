@@ -126,28 +126,6 @@ table 'Medidas metas'
 		formatString: #,0
 		lineageTag: 58da23be-e81d-498a-9930-125c607781f1
 
-	measure 'D valor metas-filial' =
-			
-			CALCULATE(
-			    SUM(fMetas_valor[meta_valor]),
-			    REMOVEFILTERS(dCalendario),
-			    dCalendario[ano] = 2026
-			)
-		formatString: 0
-		lineageTag: 841e65ca-2025-4f95-bb92-0c1ef8a71594
-
-	measure 'D qtde metas-filial' = ```
-			
-			CALCULATE(
-			    SUM(fMetas_quantidade[meta_quantidade]),
-			    REMOVEFILTERS(dCalendario),
-			    dCalendario[ano] = 2026
-			)
-			
-			```
-		formatString: 0
-		lineageTag: 86750d89-6f6c-4d16-9ee5-27315f0e8e49
-
 	measure resultado-meta-filial =
 			
 			VAR vlr = COALESCE([val filial], 0)
@@ -156,15 +134,6 @@ table 'Medidas metas'
 			    IF(vlr > 0 || vQtd > 0, 1, 0)
 		formatString: 0
 		lineageTag: 8a52144c-b511-4308-948e-87c4258d54b5
-
-	measure 'D sem meta-filial' =
-			
-			IF(
-			    [resultado-meta-filial] = 0,
-			    "sem meta",
-			    "Com meta"
-			)
-		lineageTag: 2b7d305b-18a3-49bb-b37b-057bcac6f219
 
 	measure 'Filiais Sem Meta' =
 			
@@ -176,76 +145,6 @@ table 'Medidas metas'
 			) + 0
 		formatString: 0
 		lineageTag: 587c478c-0f2e-4d77-821c-6a0a3cd45cf1
-
-	measure 'D filiais sem meta-valor' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        COALESCE([D valor metas-filial], 0) <= 0
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: 8884e7a5-c4c1-446f-a551-1199b3f16ae3
-
-	measure 'D filiais sem meta-qtde' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        COALESCE([D qtde metas-filial], 0) <= 0
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: bea3b342-5f54-4ec6-bc84-412b2653476c
-
-	measure 'D filiais bateram valor' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        [val filial %] >= 1
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: d614ffeb-30c2-45d3-9b49-38f24014cd9d
-
-	measure 'D filiais bateram qtde' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        [qtde filial %] >= 1
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: 5a3ef801-c82b-4ce6-a64c-5096c06e02e7
-
-	measure 'D filiais bateram valor ñ quantidade' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        [val filial %] >= 1
-			            && NOT ISBLANK([qtde filial %])
-			            && [qtde filial %] < 1
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: c50c2e0b-89f0-443b-b115-983a40b2278d
-
-	measure 'D filiais bateram quantidade ñ valor' =
-			
-			COUNTROWS(
-			    FILTER(
-			        VALUES(dFiliais[codigo_filial]),
-			        [qtde filial %] >= 1
-			            && NOT ISBLANK([val filial %])
-			            && [val filial %] < 1
-			    )
-			) + 0
-		formatString: 0
-		lineageTag: ac4c1a0c-dd7d-4df2-9709-bc591e60b9be
 
 	measure 'Vendedores Sem Meta' =
 			

@@ -1,15 +1,6 @@
 table 'Medidas funil'
 	lineageTag: 108f826a-73b8-4107-ba7f-f2f0d80f738d
 
-	measure 'D valor perdido % vendido' =
-			
-			DIVIDE(
-			    [valor perdido],
-			    [valor líquido]
-			)
-		formatString: #,0.00%;-#,0.00%;#,0.00%
-		lineageTag: 802b9830-4ef7-4c1e-b619-be5a0b7bd942
-
 	measure 'valor perdido' =
 			
 			CALCULATE(
