@@ -44,7 +44,7 @@
               },
               "queryRef": "dServicos.servico",
               "nativeQueryRef": "servico",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -70,13 +70,13 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas percentuais"
+                      "Entity": "Medidas Venda"
                     }
                   },
-                  "Property": "val grupo rede %"
+                  "Property": "% do total da rede"
                 }
               },
-              "queryRef": "Medidas percentuais.val grupo rede %",
+              "queryRef": "Medidas Venda.% do total da rede",
               "nativeQueryRef": "Total da rede %",
               "displayName": "Total da rede %"
             },
@@ -85,35 +85,18 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Medidas percentuais"
+                      "Entity": "Medidas Venda"
                     }
                   },
-                  "Property": "val grupos %"
+                  "Property": "% no grupo"
                 }
               },
-              "queryRef": "Medidas percentuais.val grupos %",
-              "nativeQueryRef": "dentro do grupo %",
-              "displayName": "dentro do grupo %"
+              "queryRef": "Medidas Venda.% no grupo",
+              "nativeQueryRef": "Dentro do grupo %",
+              "displayName": "Dentro do grupo %"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "dGrupos_servico"
-                  }
-                },
-                "Property": "grupo_servico"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ]
       }
     },
     "expansionStates": [
@@ -149,7 +132,20 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "null"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {

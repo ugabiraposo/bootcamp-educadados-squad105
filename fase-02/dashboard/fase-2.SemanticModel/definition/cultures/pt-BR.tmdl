@@ -4370,16 +4370,6 @@ cultureInfo pt-BR
 			          "val vendedor": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "meta de valor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4395,16 +4385,6 @@ cultureInfo pt-BR
 			        {
 			          "qtde vendedor": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "meta de quantidade": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4422,16 +4402,6 @@ cultureInfo pt-BR
 			          "val profissional": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "meta de valor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4447,16 +4417,6 @@ cultureInfo pt-BR
 			        {
 			          "qtde profissional": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "meta de quantidade": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4506,16 +4466,6 @@ cultureInfo pt-BR
 			          "val serviços": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "meta de valor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4531,16 +4481,6 @@ cultureInfo pt-BR
 			        {
 			          "qtde serviços": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "meta de quantidade": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4558,16 +4498,6 @@ cultureInfo pt-BR
 			          "val cidade": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Meta de valor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4583,16 +4513,6 @@ cultureInfo pt-BR
 			        {
 			          "qtde cidade": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "Meta de quantidade": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4610,16 +4530,6 @@ cultureInfo pt-BR
 			          "val rede": {
 			            "State": "Generated"
 			          }
-			        },
-			        {
-			          "Meta de valor": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4635,16 +4545,6 @@ cultureInfo pt-BR
 			        {
 			          "qtde rede": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "Meta de quantidade": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4756,16 +4656,6 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
-			        },
-			        {
-			          "atingimento de valor %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4801,16 +4691,6 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.739
-			          }
-			        },
-			        {
-			          "atingimento de qtde %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -4848,16 +4728,6 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
-			        },
-			        {
-			          "atingimento de valor %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4894,16 +4764,6 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
-			        },
-			        {
-			          "atingimento de qtde %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -4939,16 +4799,6 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.739
-			          }
-			        },
-			        {
-			          "dentro do grupo %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -5022,16 +4872,6 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
-			        },
-			        {
-			          "atingimento de valor %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -5067,16 +4907,6 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.739
-			          }
-			        },
-			        {
-			          "atingimento de qtde %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -5278,16 +5108,6 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
-			        },
-			        {
-			          "Atingimento da meta": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
 			        }
 			      ]
 			    },
@@ -5323,16 +5143,6 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.739
-			          }
-			        },
-			        {
-			          "Atingimento da meta": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -7119,52 +6929,6 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "medidas_percentuais.val_grupo_rede_": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "Medidas percentuais",
-			          "ConceptualProperty": "val grupo rede %"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "val grupo rede %": {
-			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "val grupo rede percentage": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.771
-			          }
-			        },
-			        {
-			          "val grupo rede pct": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.748
-			          }
-			        },
-			        {
-			          "Total da rede %": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
 			    "d_funcionario": {
 			      "Definition": {
 			        "Binding": {
@@ -7465,6 +7229,634 @@ cultureInfo pt-BR
 			        {
 			          "meta 2026": {
 			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_meta.resultadometavendedor": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas metas",
+			          "ConceptualProperty": "resultado-meta-vendedor"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resultado-meta-vendedor": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "resultado meta vendedor": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_meta.resultadometaprofissional": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas metas",
+			          "ConceptualProperty": "resultado-meta-profissional"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "resultado-meta-profissional": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "resultado meta profissional": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_orçamento.gerados_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas orçamentos",
+			          "ConceptualProperty": "gerados %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "gerados %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "gerado percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "gerado pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_orçamento.aprovados_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas orçamentos",
+			          "ConceptualProperty": "aprovados %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "aprovados %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "aprovado percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "aprovado pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_orçamento.perdidos_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas orçamentos",
+			          "ConceptualProperty": "perdidos %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "perdidos %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "perdido percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "perdido pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_venda.do_total_da_rede": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Venda",
+			          "ConceptualProperty": "% do total da rede"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% do total da rede": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage do total da rede": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.624
+			          }
+			        },
+			        {
+			          "pct do total da rede": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "% do aggregate da rede": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "% do overall da rede": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.605
+			          }
+			        },
+			        {
+			          "Total da rede %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_venda.no_grupo": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas Venda",
+			          "ConceptualProperty": "% no grupo"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "% no grupo": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "percentage no grupo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "pct no grupo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "% number grupo": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "Dentro do grupo %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_status.status_qtde_filial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas status",
+			          "ConceptualProperty": "status qtde filial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status qtde filial": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "category qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "importance qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "prestige qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "prominence qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "condition qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "class qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "grade qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "level qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "position qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "rank qtde filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_status.status_val_filial": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas status",
+			          "ConceptualProperty": "status val filial"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status val filial": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "category val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "importance val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "prestige val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "prominence val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.609
+			          }
+			        },
+			        {
+			          "condition val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "class val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "grade val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "level val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "position val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        },
+			        {
+			          "rank val filial": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "medidas_status.status_meta": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Medidas status",
+			          "ConceptualProperty": "status meta"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "status meta": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "meta": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "category meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "importance meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prestige meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "prominence meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "condition meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "class meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "grade meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "level meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "position meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
+			          }
+			        },
+			        {
+			          "rank meta": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
 			          }
 			        }
 			      ]
@@ -8919,6 +9311,501 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
+			    "f_metas_valor_has_medidas_status_status_meta": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_valor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_valor": {
+			          "Target": {
+			            "Entity": "f_metas_valor"
+			          }
+			        },
+			        "medidas_status.status_meta": {
+			          "Target": {
+			            "Entity": "medidas_status.status_meta"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_valor"
+			            },
+			            "Object": {
+			              "Role": "medidas_status.status_meta"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_valor_have_status_meta"
+			        }
+			      ]
+			    },
+			    "f_venda_has_medidas_status_status_val_filial": {
+			      "Binding": {
+			        "ConceptualEntity": "fVendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_venda": {
+			          "Target": {
+			            "Entity": "f_venda"
+			          }
+			        },
+			        "medidas_status.status_val_filial": {
+			          "Target": {
+			            "Entity": "medidas_status.status_val_filial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_venda"
+			            },
+			            "Object": {
+			              "Role": "medidas_status.status_val_filial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_venda_have_status_val_filial"
+			        }
+			      ]
+			    },
+			    "f_metas_valor_has_medidas_status_status_val_filial": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_valor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_valor": {
+			          "Target": {
+			            "Entity": "f_metas_valor"
+			          }
+			        },
+			        "medidas_status.status_val_filial": {
+			          "Target": {
+			            "Entity": "medidas_status.status_val_filial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_valor"
+			            },
+			            "Object": {
+			              "Role": "medidas_status.status_val_filial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_valor_have_status_val_filial"
+			        }
+			      ]
+			    },
+			    "f_venda_has_medidas_status_status_qtde_filial": {
+			      "Binding": {
+			        "ConceptualEntity": "fVendas"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_venda": {
+			          "Target": {
+			            "Entity": "f_venda"
+			          }
+			        },
+			        "medidas_status.status_qtde_filial": {
+			          "Target": {
+			            "Entity": "medidas_status.status_qtde_filial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_venda"
+			            },
+			            "Object": {
+			              "Role": "medidas_status.status_qtde_filial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_venda_have_status_qtde_filial"
+			        }
+			      ]
+			    },
+			    "f_metas_quantidade_has_medidas_status_status_qtde_filial": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_quantidade"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_quantidade": {
+			          "Target": {
+			            "Entity": "f_metas_quantidade"
+			          }
+			        },
+			        "medidas_status.status_qtde_filial": {
+			          "Target": {
+			            "Entity": "medidas_status.status_qtde_filial"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_quantidade"
+			            },
+			            "Object": {
+			              "Role": "medidas_status.status_qtde_filial"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_quantidades_have_status_qtde_filial"
+			        }
+			      ]
+			    },
+			    "f_itens_venda_has_medidas_venda_no_grupo": {
+			      "Binding": {
+			        "ConceptualEntity": "fItens_venda"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_itens_venda": {
+			          "Target": {
+			            "Entity": "f_itens_venda"
+			          }
+			        },
+			        "medidas_venda.no_grupo": {
+			          "Target": {
+			            "Entity": "medidas_venda.no_grupo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_itens_venda"
+			            },
+			            "Object": {
+			              "Role": "medidas_venda.no_grupo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_itens_venda_have__no_grupo"
+			        }
+			      ]
+			    },
+			    "d_servico_has_medidas_venda_no_grupo": {
+			      "Binding": {
+			        "ConceptualEntity": "dServicos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "d_servico": {
+			          "Target": {
+			            "Entity": "d_servico"
+			          }
+			        },
+			        "medidas_venda.no_grupo": {
+			          "Target": {
+			            "Entity": "medidas_venda.no_grupo"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_servico"
+			            },
+			            "Object": {
+			              "Role": "medidas_venda.no_grupo"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_servicos_have__no_grupo"
+			        }
+			      ]
+			    },
+			    "f_itens_venda_has_medidas_venda_do_total_da_rede": {
+			      "Binding": {
+			        "ConceptualEntity": "fItens_venda"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_itens_venda": {
+			          "Target": {
+			            "Entity": "f_itens_venda"
+			          }
+			        },
+			        "medidas_venda.do_total_da_rede": {
+			          "Target": {
+			            "Entity": "medidas_venda.do_total_da_rede"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_itens_venda"
+			            },
+			            "Object": {
+			              "Role": "medidas_venda.do_total_da_rede"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_itens_venda_have__do_total_da_rede"
+			        }
+			      ]
+			    },
+			    "f_orcamento_has_medidas_orçamento_perdidos_": {
+			      "Binding": {
+			        "ConceptualEntity": "fOrcamentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_orcamento": {
+			          "Target": {
+			            "Entity": "f_orcamento"
+			          }
+			        },
+			        "medidas_orçamento.perdidos_": {
+			          "Target": {
+			            "Entity": "medidas_orçamento.perdidos_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_orcamento"
+			            },
+			            "Object": {
+			              "Role": "medidas_orçamento.perdidos_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_orcamentos_have_perdidos_"
+			        }
+			      ]
+			    },
+			    "f_orcamento_has_medidas_orçamento_aprovados_": {
+			      "Binding": {
+			        "ConceptualEntity": "fOrcamentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_orcamento": {
+			          "Target": {
+			            "Entity": "f_orcamento"
+			          }
+			        },
+			        "medidas_orçamento.aprovados_": {
+			          "Target": {
+			            "Entity": "medidas_orçamento.aprovados_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_orcamento"
+			            },
+			            "Object": {
+			              "Role": "medidas_orçamento.aprovados_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_orcamentos_have_aprovados_"
+			        }
+			      ]
+			    },
+			    "f_orcamento_has_medidas_orçamento_gerados_": {
+			      "Binding": {
+			        "ConceptualEntity": "fOrcamentos"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_orcamento": {
+			          "Target": {
+			            "Entity": "f_orcamento"
+			          }
+			        },
+			        "medidas_orçamento.gerados_": {
+			          "Target": {
+			            "Entity": "medidas_orçamento.gerados_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_orcamento"
+			            },
+			            "Object": {
+			              "Role": "medidas_orçamento.gerados_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_orcamentos_have_gerados_"
+			        }
+			      ]
+			    },
+			    "f_metas_valor_has_medidas_meta_resultadometaprofissional": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_valor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_valor": {
+			          "Target": {
+			            "Entity": "f_metas_valor"
+			          }
+			        },
+			        "medidas_meta.resultadometaprofissional": {
+			          "Target": {
+			            "Entity": "medidas_meta.resultadometaprofissional"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_valor"
+			            },
+			            "Object": {
+			              "Role": "medidas_meta.resultadometaprofissional"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_valor_have_resultadometaprofissional"
+			        }
+			      ]
+			    },
+			    "f_metas_quantidade_has_medidas_meta_resultadometaprofissional": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_quantidade"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_quantidade": {
+			          "Target": {
+			            "Entity": "f_metas_quantidade"
+			          }
+			        },
+			        "medidas_meta.resultadometaprofissional": {
+			          "Target": {
+			            "Entity": "medidas_meta.resultadometaprofissional"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_quantidade"
+			            },
+			            "Object": {
+			              "Role": "medidas_meta.resultadometaprofissional"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_quantidades_have_resultadometaprofissional"
+			        }
+			      ]
+			    },
+			    "f_metas_valor_has_medidas_meta_resultadometavendedor": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_valor"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_valor": {
+			          "Target": {
+			            "Entity": "f_metas_valor"
+			          }
+			        },
+			        "medidas_meta.resultadometavendedor": {
+			          "Target": {
+			            "Entity": "medidas_meta.resultadometavendedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_valor"
+			            },
+			            "Object": {
+			              "Role": "medidas_meta.resultadometavendedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_valor_have_resultadometavendedor"
+			        }
+			      ]
+			    },
+			    "f_metas_quantidade_has_medidas_meta_resultadometavendedor": {
+			      "Binding": {
+			        "ConceptualEntity": "fMetas_quantidade"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_metas_quantidade": {
+			          "Target": {
+			            "Entity": "f_metas_quantidade"
+			          }
+			        },
+			        "medidas_meta.resultadometavendedor": {
+			          "Target": {
+			            "Entity": "medidas_meta.resultadometavendedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_metas_quantidade"
+			            },
+			            "Object": {
+			              "Role": "medidas_meta.resultadometavendedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_metas_quantidades_have_resultadometavendedor"
+			        }
+			      ]
+			    },
 			    "f_metas_valor_has_medidas_venda_meta_2026": {
 			      "Binding": {
 			        "ConceptualEntity": "fMetas_valor"
@@ -9150,72 +10037,6 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "f_metas_valor_has_medidas_percentuais_val_grupo_rede_": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_valor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_valor": {
-			          "Target": {
-			            "Entity": "f_metas_valor"
-			          }
-			        },
-			        "medidas_percentuais.val_grupo_rede_": {
-			          "Target": {
-			            "Entity": "medidas_percentuais.val_grupo_rede_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_valor"
-			            },
-			            "Object": {
-			              "Role": "medidas_percentuais.val_grupo_rede_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_valor_have_val_grupo_rede_"
-			        }
-			      ]
-			    },
-			    "f_itens_venda_has_medidas_percentuais_val_grupo_rede_": {
-			      "Binding": {
-			        "ConceptualEntity": "fItens_venda"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_itens_venda": {
-			          "Target": {
-			            "Entity": "f_itens_venda"
-			          }
-			        },
-			        "medidas_percentuais.val_grupo_rede_": {
-			          "Target": {
-			            "Entity": "medidas_percentuais.val_grupo_rede_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_itens_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_percentuais.val_grupo_rede_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_itens_venda_have_val_grupo_rede_"
-			        }
-			      ]
-			    },
 			    "d_profissionais_has_medidas_meta_profissionais_sem_meta": {
 			      "Binding": {
 			        "ConceptualEntity": "dProfissionais"
@@ -9312,270 +10133,6 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "f_orcamentos_have_status_taxa"
-			        }
-			      ]
-			    },
-			    "f_itens_venda_has_medidas_venda_desconto_diferença_tabela_": {
-			      "Binding": {
-			        "ConceptualEntity": "fItens_venda"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_itens_venda": {
-			          "Target": {
-			            "Entity": "f_itens_venda"
-			          }
-			        },
-			        "medidas_venda.desconto_diferença_tabela_": {
-			          "Target": {
-			            "Entity": "medidas_venda.desconto_diferença_tabela_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_itens_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.desconto_diferença_tabela_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_itens_venda_have_desconto_diferença_tabela_"
-			        }
-			      ]
-			    },
-			    "d_servico_has_medidas_venda_desconto_diferença_tabela_": {
-			      "Binding": {
-			        "ConceptualEntity": "dServicos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_servico": {
-			          "Target": {
-			            "Entity": "d_servico"
-			          }
-			        },
-			        "medidas_venda.desconto_diferença_tabela_": {
-			          "Target": {
-			            "Entity": "medidas_venda.desconto_diferença_tabela_"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_servico"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.desconto_diferença_tabela_"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_servicos_have_desconto_diferença_tabela_"
-			        }
-			      ]
-			    },
-			    "f_itens_venda_has_medidas_venda_valor_tabela_total": {
-			      "Binding": {
-			        "ConceptualEntity": "fItens_venda"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_itens_venda": {
-			          "Target": {
-			            "Entity": "f_itens_venda"
-			          }
-			        },
-			        "medidas_venda.valor_tabela_total": {
-			          "Target": {
-			            "Entity": "medidas_venda.valor_tabela_total"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_itens_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.valor_tabela_total"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_itens_venda_have_valor_tabela_total"
-			        }
-			      ]
-			    },
-			    "d_servico_has_medidas_venda_valor_tabela_total": {
-			      "Binding": {
-			        "ConceptualEntity": "dServicos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_servico": {
-			          "Target": {
-			            "Entity": "d_servico"
-			          }
-			        },
-			        "medidas_venda.valor_tabela_total": {
-			          "Target": {
-			            "Entity": "medidas_venda.valor_tabela_total"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_servico"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.valor_tabela_total"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_servicos_have_valor_tabela_total"
-			        }
-			      ]
-			    },
-			    "f_venda_has_medidas_venda_porcent_participação_no_grupo": {
-			      "Binding": {
-			        "ConceptualEntity": "fVendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_venda": {
-			          "Target": {
-			            "Entity": "f_venda"
-			          }
-			        },
-			        "medidas_venda.porcent_participação_no_grupo": {
-			          "Target": {
-			            "Entity": "medidas_venda.porcent_participação_no_grupo"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.porcent_participação_no_grupo"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_venda_have_porcent_participação_no_grupo"
-			        }
-			      ]
-			    },
-			    "f_venda_has_medidas_venda_porcent_participação_receita": {
-			      "Binding": {
-			        "ConceptualEntity": "fVendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_venda": {
-			          "Target": {
-			            "Entity": "f_venda"
-			          }
-			        },
-			        "medidas_venda.porcent_participação_receita": {
-			          "Target": {
-			            "Entity": "medidas_venda.porcent_participação_receita"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_venda.porcent_participação_receita"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_venda_have_porcent_participação_receita"
-			        }
-			      ]
-			    },
-			    "f_venda_has_medidas_funil_valor_perdido__vendido": {
-			      "Binding": {
-			        "ConceptualEntity": "fVendas"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_venda": {
-			          "Target": {
-			            "Entity": "f_venda"
-			          }
-			        },
-			        "medidas_funil.valor_perdido__vendido": {
-			          "Target": {
-			            "Entity": "medidas_funil.valor_perdido__vendido"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_venda"
-			            },
-			            "Object": {
-			              "Role": "medidas_funil.valor_perdido__vendido"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_venda_have_valor_perdido__vendido"
-			        }
-			      ]
-			    },
-			    "f_orcamento_has_medidas_funil_valor_perdido__vendido": {
-			      "Binding": {
-			        "ConceptualEntity": "fOrcamentos"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_orcamento": {
-			          "Target": {
-			            "Entity": "f_orcamento"
-			          }
-			        },
-			        "medidas_funil.valor_perdido__vendido": {
-			          "Target": {
-			            "Entity": "medidas_funil.valor_perdido__vendido"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_orcamento"
-			            },
-			            "Object": {
-			              "Role": "medidas_funil.valor_perdido__vendido"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_orcamentos_have_valor_perdido__vendido"
 			        }
 			      ]
 			    },
@@ -10353,138 +10910,6 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "d_filiais_has_medidas_meta_filiais_bateram_quantidade_ñ_valor": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_bateram_quantidade_ñ_valor": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_bateram_quantidade_ñ_valor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_bateram_quantidade_ñ_valor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_bateram_quantidade_ñ_valor"
-			        }
-			      ]
-			    },
-			    "d_filiais_has_medidas_meta_filiais_bateram_valor_ñ_quantidade": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_bateram_valor_ñ_quantidade": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_bateram_valor_ñ_quantidade"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_bateram_valor_ñ_quantidade"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_bateram_valor_ñ_quantidade"
-			        }
-			      ]
-			    },
-			    "d_filiais_has_medidas_meta_filiais_bateram_qtde": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_bateram_qtde": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_bateram_qtde"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_bateram_qtde"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_bateram_qtde"
-			        }
-			      ]
-			    },
-			    "d_filiais_has_medidas_meta_filiais_bateram_valor": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_bateram_valor": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_bateram_valor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_bateram_valor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_bateram_valor"
-			        }
-			      ]
-			    },
 			    "f_venda_has_medidas_percentuais_faixa_atingqtde": {
 			      "Binding": {
 			        "ConceptualEntity": "fVendas"
@@ -10617,72 +11042,6 @@ cultureInfo pt-BR
 			        }
 			      ]
 			    },
-			    "d_filiais_has_medidas_meta_filiais_sem_metaqtde": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_sem_metaqtde": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_sem_metaqtde"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_sem_metaqtde"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_sem_metaqtde"
-			        }
-			      ]
-			    },
-			    "d_filiais_has_medidas_meta_filiais_sem_metavalor": {
-			      "Binding": {
-			        "ConceptualEntity": "dFiliais"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "d_filiais": {
-			          "Target": {
-			            "Entity": "d_filiais"
-			          }
-			        },
-			        "medidas_meta.filiais_sem_metavalor": {
-			          "Target": {
-			            "Entity": "medidas_meta.filiais_sem_metavalor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_filiais"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.filiais_sem_metavalor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_filiaises_have_filiais_sem_metavalor"
-			        }
-			      ]
-			    },
 			    "d_filiais_has_medidas_meta_filiais_sem_meta": {
 			      "Binding": {
 			        "ConceptualEntity": "dFiliais"
@@ -10713,138 +11072,6 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "d_filiaises_have_filiais_sem_meta"
-			        }
-			      ]
-			    },
-			    "f_metas_valor_has_medidas_meta_sem_metafilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_valor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_valor": {
-			          "Target": {
-			            "Entity": "f_metas_valor"
-			          }
-			        },
-			        "medidas_meta.sem_metafilial": {
-			          "Target": {
-			            "Entity": "medidas_meta.sem_metafilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_valor"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.sem_metafilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_valor_have_sem_metafilial"
-			        }
-			      ]
-			    },
-			    "f_metas_quantidade_has_medidas_meta_sem_metafilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_quantidade"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_quantidade": {
-			          "Target": {
-			            "Entity": "f_metas_quantidade"
-			          }
-			        },
-			        "medidas_meta.sem_metafilial": {
-			          "Target": {
-			            "Entity": "medidas_meta.sem_metafilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_quantidade"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.sem_metafilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_quantidades_have_sem_metafilial"
-			        }
-			      ]
-			    },
-			    "f_metas_valor_has_medidas_status_status_metafilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_valor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_valor": {
-			          "Target": {
-			            "Entity": "f_metas_valor"
-			          }
-			        },
-			        "medidas_status.status_metafilial": {
-			          "Target": {
-			            "Entity": "medidas_status.status_metafilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_valor"
-			            },
-			            "Object": {
-			              "Role": "medidas_status.status_metafilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_valor_have_status_metafilial"
-			        }
-			      ]
-			    },
-			    "f_metas_quantidade_has_medidas_status_status_metafilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_quantidade"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_quantidade": {
-			          "Target": {
-			            "Entity": "f_metas_quantidade"
-			          }
-			        },
-			        "medidas_status.status_metafilial": {
-			          "Target": {
-			            "Entity": "medidas_status.status_metafilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_quantidade"
-			            },
-			            "Object": {
-			              "Role": "medidas_status.status_metafilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_quantidades_have_status_metafilial"
 			        }
 			      ]
 			    },
@@ -10911,72 +11138,6 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "f_metas_quantidades_have_resultadometafilial"
-			        }
-			      ]
-			    },
-			    "f_metas_quantidade_has_medidas_meta_qtde_metasfilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_quantidade"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_quantidade": {
-			          "Target": {
-			            "Entity": "f_metas_quantidade"
-			          }
-			        },
-			        "medidas_meta.qtde_metasfilial": {
-			          "Target": {
-			            "Entity": "medidas_meta.qtde_metasfilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_quantidade"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.qtde_metasfilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_quantidades_have_qtde_metasfilial"
-			        }
-			      ]
-			    },
-			    "f_metas_valor_has_medidas_meta_valor_metasfilial": {
-			      "Binding": {
-			        "ConceptualEntity": "fMetas_valor"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_metas_valor": {
-			          "Target": {
-			            "Entity": "f_metas_valor"
-			          }
-			        },
-			        "medidas_meta.valor_metasfilial": {
-			          "Target": {
-			            "Entity": "medidas_meta.valor_metasfilial"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_metas_valor"
-			            },
-			            "Object": {
-			              "Role": "medidas_meta.valor_metasfilial"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_metas_valor_have_valor_metasfilial"
 			        }
 			      ]
 			    },

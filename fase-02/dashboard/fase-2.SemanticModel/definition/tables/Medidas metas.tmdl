@@ -131,7 +131,7 @@ table 'Medidas metas'
 			VAR vlr = COALESCE([val filial], 0)
 			VAR vQtd = COALESCE([qtde filial], 0)
 			RETURN
-			    IF(vlr > 0 || vQtd > 0, 1, 0)
+			    IF(vlr > 0 && vQtd > 0, 1, 0)
 		formatString: 0
 		lineageTag: 8a52144c-b511-4308-948e-87c4258d54b5
 
@@ -173,7 +173,7 @@ table 'Medidas metas'
 			VAR vlr = COALESCE([val vendedor], 0)
 			VAR vQtd = COALESCE([qtde vendedor], 0)
 			RETURN
-			    IF(vlr > 0 || vQtd > 0, 1, 0)
+			    IF(vlr > 0 && vQtd > 0, 1, 0)
 		formatString: 0
 		lineageTag: a42d7d68-a5d5-44d8-8bf6-1a29a0b63979
 
@@ -182,7 +182,7 @@ table 'Medidas metas'
 			VAR vlr = COALESCE([val profissional], 0)
 			VAR vQtd = COALESCE([qtde profissional], 0)
 			RETURN
-			    IF(vlr > 0 || vQtd > 0, 1, 0)
+			    IF(vlr > 0 && vQtd > 0, 1, 0)
 		formatString: 0
 		lineageTag: 7575c5e5-6745-4501-9a8a-66e3cfd64b76
 
