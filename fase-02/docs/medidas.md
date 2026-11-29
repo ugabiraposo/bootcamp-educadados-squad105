@@ -1,214 +1,25 @@
 # Medidas
 
-Esta documentação apresenta as medidas DAX da Fase 02 e seus comportamentos. Cada medida é apresentada da mesma forma que na Fase 01:
+Esta documentação apresenta as medidas DAX **em uso no painel da Fase 02**, no estado da branch `develop` depois do PR #43 (correções C1 e C3). Cada medida é apresentada da mesma forma que na Fase 01:
 
 - o que ela busca obter
 - código em DAX
 - seu comportamento
 
-<!-- inserir print: ![medidas DAX](./capturas/medidas_DAX.png) -->
-
-> **status:** as medidas novas abaixo são a **proposta da squad** para os desafios de DAX da Fase 02. Conforme forem criadas no Power BI, marque o status em cada uma e atualize o código caso algo mude durante a implementação.
+O código abaixo foi copiado dos arquivos `.tmdl` do projeto. Ao alterar uma medida no Power BI, atualize também este documento.
 
 ## Organização
 
-As medidas da Fase 01 continuam no projeto, sem alteração de código, nas mesmas quatro tabelas: **Medidas base**, **Medidas metas**, **Medidas percentuais** e **Medidas especiais**. A documentação delas continua em [`fase-01/docs/medidas.md`](../../fase-01/docs/medidas.md).
+As medidas da Fase 01 continuam nas tabelas **Medidas base**, **Medidas metas**, **Medidas percentuais** e **Medidas especiais**, e a documentação delas continua em [`fase-01/docs/medidas.md`](../../fase-01/docs/medidas.md). Abaixo estão só as medidas criadas ou alteradas na Fase 02.
 
-A Fase 02 acrescenta duas tabelas de medidas:
-
-**Medidas atingimento:** atingimento numérico, faixa de atingimento, cor da faixa, contagem de filiais por faixa e alerta "sem meta".
-
-**Medidas orçamentos:** orçamentos gerados, aprovados, perdidos e pendentes, taxa de conversão (da filial e da rede), desconto médio, valor perdido e valores do funil.
-
-E duas medidas novas na tabela **Medidas percentuais**, para a matriz grupo › serviço.
-
----
-
-## Medidas atingimento
-
-### ating valor filial
-
-Calcula o percentual de atingimento da meta de valor da filial, como **número**.
-
-```DAX
-ating valor filial = DIVIDE([valor líquido], [val filial])
-```
-
-### ating qtde filial
-
-Calcula o percentual de atingimento da meta de quantidade da filial, como **número**.
-
-```DAX
-ating qtde filial = DIVIDE([número de vendas], [qtde filial])
-```
-
-**Por que medidas novas, se já existem `val filial %` e `qtde filial %`?** As medidas da Fase 01 devolvem o **texto** "sem meta" quando não há meta (`DIVIDE(..., ..., "sem meta")`). Uma medida que pode devolver número ou texto não pode ser comparada com `>= 0.9` nem somada, e isso quebra as faixas e as contagens. As versões novas devolvem **em branco** quando não há meta, e o texto "sem meta" passa a ser tratado só na faixa. As medidas da Fase 01 continuam no modelo para não quebrar os visuais herdados.
-
-> **atenção (pendente de validação):** na Fase 01, `val filial` usa as metas de nível `Produto`, mas `qtde filial` usa as de nível `Vendedor`. As metas de nível `Vendedor` só existem para **2026**, então em 2024 e 2025 a meta de quantidade da filial fica em branco. Ver a decisão D-06 em [decisões](decisoes_reaproveitamento.md).
-
-### atingimento
-
-Escolhe o atingimento de valor ou de quantidade conforme o tipo de meta que está no contexto. É a base para reaproveitar a mesma faixa nos dois casos.
-
-```DAX
-atingimento =
-SWITCH(
-    SELECTEDVALUE(dTipoMeta[tipo]),
-    "Valor", [ating valor filial],
-    "Quantidade", [ating qtde filial]
-)
-```
-
-### faixa de atingimento
-
-**Desafio de DAX 1.** Classifica o atingimento em faixas usando `SWITCH(TRUE())`. A mesma medida serve para valor e para quantidade.
-
-```DAX
-faixa de atingimento =
-VAR p = [atingimento]
-RETURN
-    SWITCH(
-        TRUE(),
-        ISBLANK(p), "sem meta",
-        p >= 1,     "100% ou mais",
-        p >= 0.9,   "90% a 99%",
-        "abaixo de 90%"
-    )
-```
-
-**Comportamento:** a ordem das condições importa, porque o `SWITCH(TRUE())` para na primeira condição verdadeira. Por isso o teste de 100% vem antes do de 90%. Um atingimento de 99,6% cai em "90% a 99%", porque ainda não bateu a meta.
-
-### faixa valor / faixa qtde
-
-Atalhos que fixam o tipo de meta. Assim a matriz pode mostrar as duas faixas lado a lado sem precisar colocar `dTipoMeta` no visual.
-
-```DAX
-faixa valor =
-CALCULATE([faixa de atingimento], TREATAS({"Valor"}, dTipoMeta[tipo]))
-
-faixa qtde =
-CALCULATE([faixa de atingimento], TREATAS({"Quantidade"}, dTipoMeta[tipo]))
-```
-
-### cor faixa valor / cor faixa qtde
-
-Devolvem a cor da faixa, para usar em **formatação condicional → valor do campo** (fundo ou fonte) na matriz de atingimento.
-
-```DAX
-cor faixa valor =
-SWITCH(
-    [faixa valor],
-    "100% ou mais",  "#1E4D2B",
-    "90% a 99%",     "#B7791F",
-    "abaixo de 90%", "#5C1D24"
-)
-```
-
-> `cor faixa qtde` é igual, trocando `[faixa valor]` por `[faixa qtde]`. As cores verde e vinho são as mesmas dos status da Fase 01; o amarelo é novo, para a faixa intermediária.
-
-### filiais na faixa
-
-**Desafio de DAX 2.** Conta quantas filiais estão em cada faixa, respeitando as segmentações de ano, mês e filial.
-
-```DAX
-filiais na faixa =
-VAR faixaSelecionada = SELECTEDVALUE(dFaixas[faixa])
-RETURN
-    COUNTROWS(
-        FILTER(
-            VALUES(dFiliais[codigo_filial]),
-            [faixa de atingimento] = faixaSelecionada
-        )
-    ) + 0
-```
-
-**Comportamento:** `VALUES(dFiliais[codigo_filial])` só traz as filiais que sobraram depois das segmentações. Para cada uma, a medida de faixa é recalculada (transição de contexto) com o ano e o mês selecionados. O `+ 0` faz o cartão mostrar 0 em vez de "(Em branco)".
-
-Medidas para os cartões:
-
-```DAX
-filiais 100% valor =
-CALCULATE([filiais na faixa],
-    TREATAS({"100% ou mais"}, dFaixas[faixa]),
-    TREATAS({"Valor"}, dTipoMeta[tipo]))
-
-filiais 90 a 99% valor =
-CALCULATE([filiais na faixa],
-    TREATAS({"90% a 99%"}, dFaixas[faixa]),
-    TREATAS({"Valor"}, dTipoMeta[tipo]))
-
-filiais abaixo 90% valor =
-CALCULATE([filiais na faixa],
-    TREATAS({"abaixo de 90%"}, dFaixas[faixa]),
-    TREATAS({"Valor"}, dTipoMeta[tipo]))
-```
-
-> as três versões de quantidade seguem o mesmo padrão, trocando `"Valor"` por `"Quantidade"`.
-
-### filiais bateram valor e não quantidade
-
-Deixa explícito o caso pedido no enunciado (pergunta de aprovação 1).
-
-```DAX
-filiais bateram valor e não quantidade =
-COUNTROWS(
-    FILTER(
-        VALUES(dFiliais[codigo_filial]),
-        [ating valor filial] >= 1
-            && NOT ISBLANK([ating qtde filial])
-            && [ating qtde filial] < 1
-    )
-) + 0
-```
-
-**Importante:** no DAX, um valor em branco é tratado como 0 em comparações, então `BLANK() < 1` é verdadeiro. Sem o `NOT ISBLANK`, uma filial sem meta de quantidade seria contada como "não bateu".
-
-### meta cadastrada 2026
-
-**Desafio de DAX 5.** Identifica quem não tem meta cadastrada para 2026 e devolve "sem meta". Funciona para filial, vendedor e profissional, porque as tabelas de metas se relacionam com as três dimensões.
-
-```DAX
-meta cadastrada 2026 =
-VAR metasValor =
-    CALCULATE(COUNTROWS(fMetas_valor),
-        REMOVEFILTERS(dCalendario), dCalendario[ano] = 2026)
-VAR metasQtde =
-    CALCULATE(COUNTROWS(fMetas_quantidade),
-        REMOVEFILTERS(dCalendario), dCalendario[ano] = 2026)
-RETURN
-    IF(metasValor + metasQtde = 0, "sem meta", "com meta")
-```
-
-**Comportamento:** `REMOVEFILTERS(dCalendario)` faz a página de alerta ignorar as segmentações de ano e mês, já que a regra é sempre "meta para 2026". No visual, filtre a medida por "sem meta".
-
-### vendas em 2026
-
-Valor líquido vendido no ano, para a coluna "vendas no ano" da página de alerta.
-
-```DAX
-vendas em 2026 =
-CALCULATE([valor líquido], REMOVEFILTERS(dCalendario), dCalendario[ano] = 2026)
-```
-
-### filial do cadastro
-
-Mostra a filial de vendedores e profissionais na página de alerta. É preciso usar `LOOKUPVALUE` porque as relações `dVendedores → dFiliais` e `dProfissionais → dFiliais` são inativas (decisão da Fase 01).
-
-```DAX
-filial do vendedor =
-LOOKUPVALUE(dFiliais[filial], dFiliais[codigo_filial], SELECTEDVALUE(dVendedores[codigo_filial]))
-
-filial do profissional =
-LOOKUPVALUE(dFiliais[filial], dFiliais[codigo_filial], SELECTEDVALUE(dProfissionais[codigo_filial]))
-```
-
-**Resultado esperado** (conferido direto nas planilhas):
-
-| Quem | Sem meta em 2026 | Observação |
-| --- | ---: | --- |
-| Filiais | 3 | Brasília Asa Norte, Sobradinho Centro e Uberlândia Centro, todas encerradas em 2025 |
-| Vendedores | 10 | Todos inativos, nenhum com venda em 2026 |
-| Profissionais | 58 | Todos inativos, mas **39 têm vendas em 2026**. É exatamente o caso que o Dr. Henrique não quer ver "sumindo" do ranking |
+| Tabela | Medidas da Fase 02 | Onde aparecem |
+| --- | --- | --- |
+| Medidas orçamentos | `orçamentos gerados`, `orçamentos aprovados`, `orçamentos perdidos`, `gerados %`, `aprovados %`, `perdidos %` | Página Orçamentos |
+| Medidas funil | `qtde orçamentos`, `taxa de conversão`, `taxa de conversão rede`, `desconto médio`, `valor perdido` | Página Orçamentos |
+| Medidas percentuais | `val filial %`, `qtde filial %`, `faixa ating-valor`, `faixa ating-qtde` | Matriz de atingimento |
+| Medidas status | `status val filial`, `status qtde filial`, `status taxa`, `status meta` | Formatação condicional |
+| Medidas metas | `resultado-meta-filial`, `resultado-meta-vendedor`, `resultado-meta-profissional`, `Filiais Sem Meta`, `Vendedores Sem Meta`, `Profissionais Sem Meta` | Página Alerta |
+| Medidas Venda | `Vendas 2026`, `Meta 2026`, `% do total da rede`, `% no grupo` | Página Alerta |
 
 ---
 
@@ -216,82 +27,51 @@ LOOKUPVALUE(dFiliais[filial], dFiliais[codigo_filial], SELECTEDVALUE(dProfission
 
 ### orçamentos gerados
 
-```DAX
-orçamentos gerados = COUNTROWS(fOrcamentos)
+Quantidade de orçamentos criados no período, pela data do orçamento.
+
+```dax
+orçamentos gerados =
+COUNTROWS(fOrcamentos)
 ```
 
-### orçamentos aprovados / perdidos / pendentes
+**Comportamento:** conta todos os status: Aprovado, Perdido e Pendente. É o denominador da taxa de conversão.
 
-```DAX
+### orçamentos aprovados
+
+Orçamentos com status Aprovado.
+
+```dax
 orçamentos aprovados =
-CALCULATE([orçamentos gerados], fOrcamentos[status] = "Aprovado")
-
-orçamentos perdidos =
-CALCULATE([orçamentos gerados], fOrcamentos[status] = "Perdido")
-
-orçamentos pendentes =
-CALCULATE([orçamentos gerados], fOrcamentos[status] = "Pendente")
-```
-
-### taxa de conversão
-
-**Desafio de DAX 4.** Divide o **total** de aprovados pelo **total** de gerados. Não é a média das taxas de cada filial.
-
-```DAX
-taxa de conversão = DIVIDE([orçamentos aprovados], [orçamentos gerados])
-```
-
-**Comportamento:** a regra do enunciado é "aprovados ÷ orçamentos criados no mês, pela data do orçamento". Por isso a relação `fOrcamentos[data] → dCalendario[data]` precisa estar criada (ver [modelagem](modelagem.md)).
-
-### taxa de conversão rede
-
-Linha de referência do gráfico de conversão por filial: aprovados ÷ gerados de **todas as filiais juntas**, respeitando ano e mês.
-
-```DAX
-taxa de conversão rede =
 CALCULATE(
-    [taxa de conversão],
-    REMOVEFILTERS(dFiliais),
-    REMOVEFILTERS(dCidades)
+    [orçamentos gerados],
+    fOrcamentos[status] = "Aprovado"
 )
 ```
 
-**Importante:** `dCidades` também precisa sair do filtro, porque um filtro de cidade chega em `dFiliais` pelo relacionamento e continuaria restringindo as filiais.
+### orçamentos perdidos
 
-### desconto médio
+Orçamentos com status Perdido.
 
-**Desafio de DAX 4.** Desconto médio **ponderado pelo valor**: soma dos descontos ÷ soma do valor bruto. Um orçamento de R$ 10.000 pesa mais que um de R$ 500.
-
-```DAX
-desconto médio =
-DIVIDE(SUM(fOrcamentos[valor_desconto]), SUM(fOrcamentos[valor_bruto]))
+```dax
+orçamentos perdidos =
+CALCULATE(
+    [orçamentos gerados],
+    fOrcamentos[status] = "Perdido"
+)
 ```
 
-> **decisão:** considera todos os orçamentos gerados, porque o desconto é concedido no momento do orçamento. Se a squad preferir medir só o desconto que virou venda, basta envolver a medida em `CALCULATE(..., fOrcamentos[status] = "Aprovado")`.
+**Comportamento:** os Pendentes não aparecem no funil, mas entram em `orçamentos gerados`. Em set/2026 eles são 2.232 de 3.976 (56%).
 
-### valor perdido
+---
 
-Valor líquido dos orçamentos com status "Perdido" (pergunta de aprovação 3).
+## Medidas funil
 
-```DAX
-valor perdido =
-CALCULATE(SUM(fOrcamentos[valor_liquido]), fOrcamentos[status] = "Perdido")
-```
+### qtde orçamentos
 
-### valor perdido % vendido
+Valor de cada etapa do gráfico de funil. Lê a etapa da tabela desconectada `dEtapasFunil`.
 
-Quanto o valor perdido representa do valor líquido vendido no mesmo período.
-
-```DAX
-valor perdido % vendido = DIVIDE([valor perdido], [valor líquido])
-```
-
-### etapa do funil
-
-O visual de funil precisa de uma categoria com as etapas. Como "Gerados" não é um status (é a soma de todos), usa-se uma tabela desconectada `dEtapasFunil` (`Gerados`, `Aprovados`, `Perdidos`, com coluna de ordem).
-
-```DAX
-etapa do funil =
+```dax
+qtde orçamentos =
 SWITCH(
     SELECTEDVALUE(dEtapasFunil[etapa]),
     "Gerados",   [orçamentos gerados],
@@ -300,17 +80,319 @@ SWITCH(
 )
 ```
 
-> no funil, ative o rótulo **"Percentual da primeira"**: na etapa "Aprovados", esse percentual é exatamente a taxa de conversão.
+**Comportamento:** a tabela `dEtapasFunil` não tem relacionamento, por isso clicar numa etapa do funil não filtra os outros visuais.
+
+### taxa de conversão
+
+Orçamentos aprovados ÷ orçamentos gerados, como pede a pergunta de aprovação 2.
+
+```dax
+taxa de conversão =
+DIVIDE(
+    [orçamentos aprovados],
+    [orçamentos gerados]
+)
+```
+
+**Comportamento:** é uma razão de contagens, e não a média das taxas das filiais. Set/2026: 1.344 ÷ 3.976 = 33,80%.
+
+### taxa de conversão rede
+
+Média da rede, usada como linha de referência no gráfico de barras.
+
+```dax
+taxa de conversão rede =
+CALCULATE(
+    [taxa de conversão],
+    REMOVEFILTERS(dFiliais),
+    REMOVEFILTERS(dCidades)
+)
+```
+
+**Comportamento:** remove os filtros de filial e de cidade e mantém ano e mês. Por isso a linha continua igual quando se escolhe uma filial.
+
+### desconto médio
+
+Desconto médio concedido nos orçamentos, ponderado pelo valor.
+
+```dax
+desconto médio =
+DIVIDE(
+    SUM(fOrcamentos[valor_desconto]),
+    SUM(fOrcamentos[valor_bruto])
+)
+```
+
+**Comportamento:** soma dos descontos ÷ soma do valor bruto, considerando todos os status. Set/2026: 8,46% (a média simples dos percentuais daria 8,36%).
+
+### valor perdido
+
+Valor líquido dos orçamentos com status Perdido (pergunta de aprovação 3).
+
+```dax
+valor perdido =
+CALCULATE(
+    SUM(fOrcamentos[valor_liquido]),
+    fOrcamentos[status] = "Perdido"
+)
+```
+
+**Comportamento:** Set/2026: R$ 2.164.467,81.
 
 ---
 
-## Medidas percentuais (novas)
+## Atingimento por filial (Medidas percentuais e Medidas status)
+
+A meta de valor da filial é a soma do nível **Produto** (`val filial`), e a meta de quantidade é a soma do nível **Vendedor** (`qtde filial`), com quantidade = número de vendas, como manda o dicionário de dados.
+
+### val filial %
+
+Atingimento da meta de valor.
+
+```dax
+val filial % =
+divide(
+    [valor líquido],
+    [val filial],
+    "sem meta")
+```
+
+**Comportamento:** devolve o texto "sem meta" quando não há meta e fica vazio quando há meta sem venda.
+
+### qtde filial %
+
+Atingimento da meta de quantidade.
+
+```dax
+qtde filial % =
+divide(
+    [número de vendas],
+    [qtde filial],
+    "sem meta")
+```
+
+**Comportamento:** a meta de nível Vendedor só existe em 2026. Em 2024 e 2025 a medida devolve "sem meta".
+
+### faixa ating-valor
+
+Classifica o atingimento de valor em três faixas.
+
+```dax
+faixa ating-valor =
+VAR vPct = [val filial %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(vPct), "sem meta",
+        vPct >= 1,     "100% ou mais",
+        vPct >= 0.9,   "90% a 99%",
+        "abaixo de 90%"
+    )
+```
+
+### faixa ating-qtde
+
+Mesma classificação para a quantidade.
+
+```dax
+faixa ating-qtde =
+VAR vPct = [qtde filial %]
+RETURN
+    SWITCH(
+        TRUE(),
+        ISBLANK(vPct), "sem meta",
+        vPct >= 1,     "100% ou mais",
+        vPct >= 0.9,   "90% a 99%",
+        "abaixo de 90%"
+    )
+```
+
+**Comportamento:** as duas faixas leem medidas que podem devolver texto. Ver a seção pendente abaixo.
+
+### status val filial
+
+Cor da fonte da coluna "Ating val %" (formatação condicional).
+
+```dax
+status val filial =
+SWITCH(
+    [faixa ating-valor],
+    "100% ou mais",   "#2E7D32",  // Verde
+    "90% a 99%",      "#F9A825",  // Amarelo âmbar
+    "abaixo de 90%",  "#C62828",  // Vermelho
+    "#FFFFFF"                     // Branco ("sem meta")
+)
+```
+
+### status qtde filial
+
+Cor da fonte da coluna "Ating qtde %".
+
+```dax
+status qtde filial =
+SWITCH(
+    [faixa ating-qtde],
+    "100% ou mais",   "#2E7D32",  // Verde (bom contraste com o texto #237264 transparente)
+    "90% a 99%",      "#F9A825",  // Amarelo âmbar
+    "abaixo de 90%",  "#C62828",  // Vermelho
+    "#FFFFFF"                     // Branco ("sem meta")
+)
+```
+
+### status taxa
+
+Cor das barras de conversão: verde-água na média da rede ou acima, cinza abaixo.
+
+```dax
+status taxa =
+SWITCH (
+    TRUE (),
+    [taxa de conversão] = [taxa de conversão rede], "#42D8BE",
+    [taxa de conversão] > [taxa de conversão rede], "#42D8BE",
+    [taxa de conversão] < [taxa de conversão rede], "#94A3B8"
+)
+```
+
+---
+
+## Página de alerta
+
+### resultado-meta-filial
+
+Indica se a filial tem as duas metas (valor e quantidade) no contexto.
+
+```dax
+resultado-meta-filial =
+VAR vlr = COALESCE([val filial], 0)
+VAR vQtd = COALESCE([qtde filial], 0)
+RETURN
+    IF(vlr > 0 && vQtd > 0, 1, 0)
+```
+
+**Comportamento:** alterada no PR #43: passou de OU para E. Agora uma filial que tem só uma das metas conta como "sem meta".
+
+### Filiais Sem Meta
+
+Cartão com a quantidade de filiais sem meta.
+
+```dax
+Filiais Sem Meta =
+COUNTROWS(
+    FILTER(
+        VALUES(dFiliais[codigo_filial]),
+        [resultado-meta-filial] = 0
+    )
+) + 0
+```
+
+**Comportamento:** não fixa 2026. Com Ano = Todos ou 2026 o cartão mostra 3 (BSB Asa Norte, SBD Centro, UDI Centro). Com Ano = 2024 ou 2025 mostra 76, porque não há meta de nível Vendedor nesses anos.
+
+### resultado-meta-vendedor
+
+Indica se o vendedor tem meta de valor e de quantidade de nível Vendedor.
+
+```dax
+resultado-meta-vendedor =
+VAR vlr = COALESCE([val vendedor], 0)
+VAR vQtd = COALESCE([qtde vendedor], 0)
+RETURN
+    IF(vlr > 0 && vQtd > 0, 1, 0)
+```
+
+### Vendedores Sem Meta
+
+Cartão com a quantidade de vendedores sem meta.
+
+```dax
+Vendedores Sem Meta =
+COUNTROWS(
+    FILTER(
+        VALUES(dVendedores[codigo_vendedor]),
+        [resultado-meta-vendedor] = 0
+    )
+) + 0
+```
+
+**Comportamento:** percorre `dVendedores`, cuja relação com `dFiliais` está inativa. Com uma filial selecionada, os vendedores das outras filiais também contam como "sem meta". Esperado para 2026: 10.
+
+### resultado-meta-profissional
+
+Mesma regra para profissionais.
+
+```dax
+resultado-meta-profissional =
+VAR vlr = COALESCE([val profissional], 0)
+VAR vQtd = COALESCE([qtde profissional], 0)
+RETURN
+    IF(vlr > 0 && vQtd > 0, 1, 0)
+```
+
+### Profissionais Sem Meta
+
+Cartão com a quantidade de profissionais sem meta.
+
+```dax
+Profissionais Sem Meta =
+COUNTROWS(
+    FILTER(
+        VALUES(dProfissionais[codigo_profissional]),
+        [resultado-meta-profissional] = 0
+    )
+) + 0
+```
+
+**Comportamento:** esperado para 2026: 58. Tem a mesma limitação do filtro de filial.
+
+### Vendas 2026
+
+Valor líquido vendido em 2026.
+
+```dax
+Vendas 2026 =
+CALCULATE([valor líquido], dCalendario[ano] = 2026)
+```
+
+**Comportamento:** na tabela da página de alerta, a medida é avaliada pela filial da linha, e não pela pessoa.
+
+### Meta 2026
+
+Meta de valor de 2026, ou "sem meta".
+
+```dax
+Meta 2026 =
+var valor = CALCULATE([meta de valor], 
+dCalendario[ano] = 2026, 
+OR(fMetas_valor[nivel] = "Vendedor", 
+fMetas_valor[nivel] = "Profissional")
+)
+
+return if(not isblank(valor), valor, "sem meta")
+```
+
+**Comportamento:** corrigida no PR #43 (o filtro tinha `"vendendor"`). **Atenção:** agora soma os níveis Vendedor **e** Profissional da filial. Como os níveis são independentes, isso dobra a meta: AGC Centro mostra R$ 1.024.585, contra R$ 512.936 (Vendedor) ou R$ 511.649 (Profissional).
+
+### status meta
+
+Cor do valor de `Meta 2026`: vermelho quando é "sem meta".
+
+```dax
+status meta =
+if([Meta 2026] = "sem meta",
+"#C62828",
+"#237264")
+```
+
+---
+
+## Matriz grupo › serviço (Medidas Venda)
+
+Correção C1 (PR #43). As duas medidas substituíram `val grupo rede %` e `val grupos %`, que dividiam pela meta, e não pelo valor vendido.
 
 ### % do total da rede
 
-**Desafio de DAX 3.** Participação do grupo ou serviço no valor bruto total.
+Participação no valor bruto da rede (`fItens_venda[valor_total]`).
 
-```DAX
+```dax
 % do total da rede =
 DIVIDE(
     [valor bruto],
@@ -318,35 +400,77 @@ DIVIDE(
 )
 ```
 
+**Comportamento:** remove só os filtros de grupo e serviço, então respeita ano, mês e filial. Set/2026: Alinhador = 17,17%. A linha Total fecha em 100%.
+
 ### % no grupo
 
-**Desafio de DAX 3.** Participação do serviço dentro do próprio grupo. Os serviços de cada grupo somam 100%.
+Participação do serviço dentro do seu grupo.
 
-```DAX
+```dax
 % no grupo =
-DIVIDE(
-    [valor bruto],
-    CALCULATE([valor bruto], REMOVEFILTERS(dServicos))
-)
+VAR EhLinhaServico = ISINSCOPE(dServicos[servico])
+VAR ValorServico = 
+    CALCULATE(
+        [valor bruto],
+        USERELATIONSHIP(dGrupos_servico[codigo_grupo_servico], dServicos[codigo_grupo_servico])
+    )
+VAR TotalGrupo = 
+    CALCULATE(
+        [valor bruto],
+        USERELATIONSHIP(dGrupos_servico[codigo_grupo_servico], dServicos[codigo_grupo_servico]),
+        REMOVEFILTERS(dServicos)
+    )
+RETURN
+    IF(
+        EhLinhaServico,
+        IF(
+            NOT ISBLANK(ValorServico),
+            DIVIDE(ValorServico, TotalGrupo)
+        ),
+        IF(
+            NOT ISBLANK(TotalGrupo),
+            1
+        )
+    )
 ```
 
-**Comportamento:** `REMOVEFILTERS(dServicos)` tira só o filtro do serviço da linha. O filtro do grupo continua valendo, porque está em `dGrupos_servico` e chega em `fItens_venda` pelo relacionamento. Na linha do grupo, o resultado é 100%.
-
-**Importante:**
-- na matriz, o primeiro nível deve ser `dGrupos_servico[grupo_servico]` e o segundo `dServicos[servico]`. Se o grupo vier de `dServicos[codigo_grupo_servico]`, o `REMOVEFILTERS(dServicos)` também apagaria o grupo e a medida passaria a dar o mesmo resultado que `% do total da rede`.
-- as duas medidas respeitam as segmentações de ano, mês e filial, porque só removem filtros de grupo e serviço. A pergunta de aprovação 5 pede o valor bruto dos itens (`valor_total`), que é o que `[valor bruto]` soma.
+**Comportamento:** na linha do serviço, divide o valor do serviço pelo total do grupo. Na linha do grupo e no total, devolve 100%. Set/2026: Alinhador Invisível Moderado = 89,41%, Complexo = 5,64%, Leve = 4,95%. A relação `dServicos → dGrupos_servico` já é ativa, então o `USERELATIONSHIP` não muda o resultado e pode ser removido.
 
 ---
 
-## Testes e Validações
+## Pendente: faixas numéricas e filiais por faixa
 
-Os testes da Fase 02 seguem o padrão do [`testes.md`](../../fase-01/docs/testes.md) da Fase 01, usando como casos as cinco perguntas de aprovação do enunciado (set/2026):
+O enunciado pede cartões com a quantidade de filiais em cada faixa (visual 5 e desafio de DAX 2) e uma única medida de faixa reaproveitada para valor e quantidade (desafio 1). Essas medidas ainda não estão no modelo. A proposta é:
 
-| ID | Pergunta | Medidas envolvidas |
-| --- | --- | --- |
-| CT-01 | Filiais que bateram 100% da meta de valor e quantas bateram valor e não quantidade | `filiais 100% valor`, `filiais bateram valor e não quantidade` |
-| CT-02 | Filial com maior taxa de conversão e se bateu a meta de valor | `taxa de conversão`, `faixa valor` |
-| CT-03 | Valor perdido da rede e % do valor vendido | `valor perdido`, `valor perdido % vendido` |
-| CT-04 | Filiais que bateram a meta de valor com conversão abaixo da média da rede | `ating valor filial`, `taxa de conversão`, `taxa de conversão rede` |
-| CT-05 | Participação do grupo Alinhador e serviço líder dentro dele | `% do total da rede`, `% no grupo` |
-| CT-06 | Página de alerta lista 3 filiais, 10 vendedores e 58 profissionais | `meta cadastrada 2026` |
+```dax
+ating valor-filial =
+VAR m = [val filial]
+RETURN IF(m > 0, DIVIDE(COALESCE([valor líquido], 0), m))
+
+ating qtde-filial =
+VAR m = [qtde filial]
+RETURN IF(m > 0, DIVIDE(COALESCE([número de vendas], 0), m))
+
+ating % =
+SWITCH(SELECTEDVALUE(dTipoMeta[tipo]),
+    "Valor", [ating valor-filial],
+    "Quantidade", [ating qtde-filial])
+
+faixa atingimento =
+VAR p = [ating %]
+RETURN SWITCH(TRUE(),
+    ISBLANK(p), "sem meta",
+    p >= 1, "100% ou mais",
+    p >= 0.9, "90% a 99%",
+    "abaixo de 90%")
+
+filiais na faixa =
+VAR f = SELECTEDVALUE(dFaixas[faixa])
+RETURN COUNTROWS(FILTER(VALUES(dFiliais[codigo_filial]), [faixa atingimento] = f)) + 0
+
+filiais bateram valor ñ quantidade =
+COUNTROWS(FILTER(VALUES(dFiliais[codigo_filial]),
+    [ating valor-filial] >= 1 && NOT ISBLANK([ating qtde-filial]) && [ating qtde-filial] < 1)) + 0
+```
+
+Resultado esperado em set/2026: no valor, 40 filiais com 100% ou mais, 30 de 90% a 99% e 0 abaixo de 90%. Na quantidade, 46 / 18 / 6. Seis filiais bateram o valor e não a quantidade.

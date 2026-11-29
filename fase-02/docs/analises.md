@@ -6,6 +6,8 @@
 
 **Escopo:** Consolidação integral das análises, regras de negócio, modelagem/Power Query, mapeamento da Fase 1, padronização de nomenclatura e código DAX da Fase 02
 
+> **Estado da implementação (29/11/2026):** este documento registra as regras e o desenho proposto pela squad. Parte das medidas descritas aqui ainda não existe no modelo, como `ating valor-filial`, as contagens `filiais bateram ...`, `valor perdido % vendido`, `dTipoMeta` e `dFaixas`. As medidas em uso no painel estão em [medidas.md](medidas.md).
+
 ## 1. O Que Foi Feito e Consolidado
 
 Nesta etapa, foram consolidadas em um único documento todas as definições, alterações, diagnósticos e medidas da **Fase 02**, preservando os nomes já renomeados e salvos no projeto `.pbip` e incorporando os pontos de legado, modelagem, `fOrcamentos`, regras de negócio, visuais e alerta de 2026.
