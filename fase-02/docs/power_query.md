@@ -30,9 +30,9 @@ As tabelas são apresentadas no mesmo formato da Fase 01: a linha de cima mostra
 
 | Item | Fase 01 | Fase 02 | Motivo |
 | --- | --- | --- | --- |
-| Pasta de origem dos arquivos | `C:\squad105\dados\` | `C:\bootcamp-educadados-squad105\dados\` | O projeto passou a ler os arquivos da pasta `dados` do próprio repositório clonado |
+| Pasta de origem dos arquivos | `C:\squad105\dados\` | `C:\squad105\dados\` (sem mudança) | As consultas leem um caminho fixo. Copie a pasta `dados` do repositório para `C:\squad105\dados\` antes de atualizar. Pendente: trocar por um parâmetro `PastaDados` |
 | Quantidade de bases | 11 planilhas | 12 planilhas | Inclusão de `orcamentos.xlsx` |
-| Nova consulta | — | `fOrcamentos` | Necessária para o funil de orçamentos |
+| Novas consultas | — | `fOrcamentos` e `dFuncionarios` | Funil de orçamentos e página de alerta |
 
 ---
 
@@ -72,7 +72,7 @@ As tabelas são apresentadas no mesmo formato da Fase 01: a linha de cima mostra
 
 ```M
 let
-    Source = Excel.Workbook(File.Contents("C:\bootcamp-educadados-squad105\dados\orcamentos.xlsx"), null, true),
+    Source = Excel.Workbook(File.Contents("C:\squad105\dados\orcamentos.xlsx"), null, true),
     orcamentos_Sheet = Source{[Item="orcamentos",Kind="Sheet"]}[Data],
     #"Promoted Headers" = Table.PromoteHeaders(orcamentos_Sheet, [PromoteAllScalars=true]),
     #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{
@@ -84,9 +84,24 @@ in
     #"Changed Type"
 ```
 
-> **pontos a padronizar** (ver [decisões](decisoes_reaproveitamento.md)):
+> **pontos a padronizar:**
 > - os nomes das etapas estão em inglês (`Source`, `Promoted Headers`, `Changed Type`), enquanto as demais consultas usam português (`Fonte`, `Cabeçalhos Promovidos`, `Tipo Alterado`). Para manter o padrão, basta renomear as etapas.
 > - os valores estão como `Currency.Type` (decimal fixo), enquanto `fVendas` usa `type number` (decimal). Os dois funcionam, mas é melhor usar um tipo só para valores em reais em todo o modelo.
+
+
+### dFuncionarios
+
+| Codigo_Original | Chave_Equipe | Nome | codigo_filial | Tipo | Status |
+| --- | --- | --- | --- | --- | --- |
+| inteiro | texto | texto | inteiro | texto | texto |
+
+> **informações:**
+>
+> consulta de referência, montada a partir de `dVendedores` e `dProfissionais` (542 linhas: 164 vendedores + 378 profissionais).
+>
+> - `Chave_Equipe` = `V-<código>` para vendedores e `P-<código>` para profissionais (chave única da tabela).
+> - `Tipo` = `Vendedor` ou `Profissional`; `Status` = `Ativo` ou `Inativo`, a partir da coluna `ativo`.
+> - a consulta faz uma mescla com `dFiliais`, mas remove a coluna mesclada em seguida. Para mostrar a filial da pessoa na página de alerta, expanda `filial_abreviado` no lugar do passo `Removed Columns`.
 
 ---
 

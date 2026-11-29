@@ -18,20 +18,24 @@ As relações são apresentadas da seguinte forma:
 
 | Tabela (Estrangeira) | Coluna (Estrangeira) | Cardinalidade | Tabela (Primária) | Coluna (Primária) | Status | Situação no projeto |
 | --- | --- | --- | --- | --- | --- | --- |
-| fOrcamentos | data | N --- 1 | dCalendario | data | Ativo | ⚠️ **a criar** |
+| fOrcamentos | data | N --- 1 | dCalendario | data | Ativo | ✅ criado |
 | fOrcamentos | codigo_filial | N --- 1 | dFiliais | codigo_filial | Ativo | ✅ criado (detecção automática) |
 | fOrcamentos | codigo_profissional | N --- 1 | dProfissionais | codigo_profissional | Ativo | ✅ criado (detecção automática) |
 | fOrcamentos | codigo_venda | N --- 1 | fVendas | codigo_venda | Inativo | ✅ criado (detecção automática) |
 
-> **atenção: `fOrcamentos[data]` ainda não está ligada à `dCalendario`.**
->
-> Hoje a coluna `data` está ligada a uma tabela oculta `LocalDateTable_d93c9f9e...`, criada pela opção *Data/hora automática* do Power BI. Sem a ligação com a `dCalendario`, **as segmentações de ano e mês não filtram o funil de orçamentos**, e as perguntas de aprovação 2, 3 e 4 sairiam erradas.
->
-> **Como corrigir:**
-> 1. *Arquivo → Opções e configurações → Opções → Arquivo atual → Carregamento de dados* → desmarcar **Data/hora automática**. Isso remove as 4 tabelas `LocalDateTable`/`DateTableTemplate` do modelo.
-> 2. No modo **Modelo**, arrastar `fOrcamentos[data]` até `dCalendario[data]` (muitos para um, filtro em direção única, ativo).
+> **`fOrcamentos[data]` ligada à `dCalendario`:** a relação está ativa (muitos para um, filtro em direção única). As segmentações de ano e mês filtram o funil de orçamentos.
+
+> **pendente: Data/hora automática.** A opção continua ligada e mantém 3 tabelas ocultas (`LocalDateTable` de `dFiliais[data_inauguracao]` e `dFiliais[data_encerramento]`, mais o `DateTableTemplate`). Para remover: *Arquivo → Opções e configurações → Opções → Arquivo atual → Carregamento de dados* → desmarcar **Data/hora automática**.
 
 > **por que `fOrcamentos → fVendas` fica inativo:** a ligação entre as duas fatos não é necessária para nenhum visual da fase, porque o funil usa apenas `fOrcamentos`. Se ela ficasse ativa, abriria um segundo caminho de filtro entre `dFiliais`/`dCalendario` e `fVendas` (direto e via `fOrcamentos`), gerando ambiguidade. Quando for preciso cruzar orçamento e venda, use `USERELATIONSHIP()`.
+
+### Relacionamento novo (dFuncionarios)
+
+| Tabela (Estrangeira) | Coluna (Estrangeira) | Cardinalidade | Tabela (Primária) | Coluna (Primária) | Status |
+| --- | --- | --- | --- | --- | --- |
+| dFuncionarios | codigo_filial | N --- 1 | dFiliais | codigo_filial | Ativo |
+
+> **`dFuncionarios`** une vendedores e profissionais em uma só tabela para a página de alerta. Ela é filtrada por `dFiliais`, mas não filtra as tabelas fato: uma medida avaliada numa linha de `dFuncionarios` devolve o valor da filial, não o da pessoa.
 
 > **sem ambiguidade com profissionais:** `fOrcamentos` liga direto em `dFiliais` e em `dProfissionais`. Como a relação `dProfissionais → dFiliais` continua inativa (decisão da Fase 01), não existe caminho duplo.
 
@@ -74,13 +78,15 @@ Para atender aos desafios de DAX, o modelo recebe tabelas desconectadas, que nã
 
 | Tabela | Conteúdo | Uso |
 | --- | --- | --- |
-| `dTipoMeta` | `Valor`, `Quantidade` | Permite que **uma única medida de faixa** sirva para valor e para quantidade (ver [medidas](medidas.md#faixa-de-atingimento)) |
-| `dFaixas` | `100% ou mais`, `90% a 99%`, `abaixo de 90%`, com uma coluna de ordem | Eixo e legenda dos visuais por faixa, sempre na mesma ordem |
+| `dTipoMeta` *(planejada, ainda não criada)* | `Valor`, `Quantidade` | Permite que **uma única medida de faixa** sirva para valor e para quantidade (ver [medidas](medidas.md#pendente-faixas-numéricas-e-filiais-por-faixa)) |
+| `dFaixas` *(planejada, ainda não criada)* | `100% ou mais`, `90% a 99%`, `abaixo de 90%`, com uma coluna de ordem | Eixo e legenda dos visuais por faixa, sempre na mesma ordem |
 | `dEtapasFunil` | `Gerados`, `Aprovados`, `Perdidos`, com uma coluna de ordem | Categoria do gráfico de funil (ver [medidas](medidas.md#etapa-do-funil)) |
-| `Medidas orçamentos` | — | Tabela de medidas para o funil, no mesmo padrão das tabelas de medidas da Fase 01 |
-| `Medidas atingimento` | — | Tabela de medidas para faixas, contagens e alerta "sem meta" |
+| `Medidas orçamentos` | — | Contagens de orçamentos (gerados, aprovados, perdidos) |
+| `Medidas funil` | — | Funil, taxa de conversão, desconto médio e valor perdido |
+| `Medidas Venda` | — | Página de alerta (`Vendas 2026`, `Meta 2026`) e matriz grupo › serviço (`% do total da rede`, `% no grupo`) |
+| `Medidas status` | — | Cores da formatação condicional (hex) |
 
-As duas tabelas de apoio podem ser criadas em *Página Inicial → Inserir dados*:
+As duas tabelas de apoio planejadas podem ser criadas em *Página Inicial → Inserir dados*:
 
 ```
 dTipoMeta                    dFaixas
@@ -116,5 +122,5 @@ CALCULATE(
 | --- | --- | --- |
 | Chave primária de `fOrcamentos` é única | Contar linhas e `codigo_orcamento` distintos | 110.000 = 110.000 |
 | Todo `codigo_filial` de orçamentos existe em `dFiliais` | Tabela com `dFiliais[filial]` e contagem de orçamentos; não pode haver linha em branco | 76 filiais, sem linha em branco |
-| Segmentação de ano/mês filtra o funil | Escolher set/2026 na segmentação e conferir se a contagem de orçamentos muda | Muda (depois de criar a relação com `dCalendario`) |
-| Tabelas de data automática removidas | Conferir no modo Modelo | Nenhuma `LocalDateTable` |
+| Segmentação de ano/mês filtra o funil | Escolher set/2026 na segmentação e conferir a contagem de orçamentos | 3.976 gerados |
+| Tabelas de data automática removidas | Conferir no modo Modelo | Nenhuma `LocalDateTable` (**pendente**) |

@@ -6,7 +6,7 @@
 
 **Quem atingiu, quem não atingiu e o que vende dentro de cada grupo?**
 
-**Período:** 08 a 23 de novembro de 2026
+**Período:** 08 a 29 de novembro de 2026
 
 [← Voltar ao Squad 105](../README.md)
 
@@ -91,7 +91,16 @@ O desenvolvimento está organizado em quatro etapas:
 | Dashboard interativo | ![Em breve](https://img.shields.io/badge/Em_breve-34454C?style=flat-square&logo=powerbi&logoColor=white) |
 | Arquivo Power BI (`.pbix`) e respostas | ![Em breve](https://img.shields.io/badge/Em_breve-34454C?style=flat-square&logo=googledrive&logoColor=white) |
 
-**Prazo de entrega:** 23 de novembro de 2026, às 23:59.
+**Prazo de entrega:** 29 de novembro de 2026, às 23:59.
+
+## Documentação
+
+| Documento | Conteúdo |
+|:--|:--|
+| [Power Query](docs/power_query.md) | Tabelas, tipos e passos aplicados (inclui `fOrcamentos` e `dFuncionarios`) |
+| [Modelagem](docs/modelagem.md) | Relacionamentos, cardinalidade e tabelas auxiliares |
+| [Medidas](docs/medidas.md) | Medidas DAX em uso no painel e medidas pendentes |
+| [Análises](docs/analises.md) | Regras de negócio e decisões de projeto |
 
 ## Materiais oficiais
 
