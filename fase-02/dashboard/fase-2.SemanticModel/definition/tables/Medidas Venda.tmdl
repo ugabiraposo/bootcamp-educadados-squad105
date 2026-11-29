@@ -11,15 +11,16 @@ table 'Medidas Venda'
 
 	measure 'Meta 2026' = ```
 			
-			var val([meta de valor], 
+			var valor = CALCULATE([meta de valor], 
 			dCalendario[ano] = 2026, 
 			OR(fMetas_valor[nivel] = "Vendedor", 
-			fMets_valor[nivel] = "Profissional")
-			)
+			fMetas_valor[nivel] = "Profissional"))
 			
 			return if(not isblank(valor), valor, "sem meta")
 			```
 		lineageTag: b36394b9-5f7e-4329-a0d4-b2524be77701
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure '% do total da rede' = ```
 			
