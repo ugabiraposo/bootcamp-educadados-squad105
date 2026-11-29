@@ -1,0 +1,55 @@
+table 'Medidas Venda'
+	lineageTag: 3c30c32f-b11a-4cc0-b2c5-27688921ba7c
+
+	measure 'Vendas 2026' =
+			
+			CALCULATE([valor líquido], dCalendario[ano] = 2026)
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 964b36c2-26f9-4709-95f1-a1059f86f686
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Meta 2026' = ```
+			
+			var valor = CALCULATE([meta de valor], 
+			dCalendario[ano] = 2026, 
+			OR(fMetas_valor[nivel] = "Vendedor", 
+			fMetas_valor[nivel] = "Profissional"))
+			
+			return if(not isblank(valor), valor, "sem meta")
+			```
+		lineageTag: b36394b9-5f7e-4329-a0d4-b2524be77701
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% do total da rede' = ```
+			
+			DIVIDE(
+			    [valor bruto],
+			    CALCULATE([valor bruto], REMOVEFILTERS(dGrupos_servico), REMOVEFILTERS(dServicos))
+			)
+			
+			```
+		formatString: 0%;-0%;0%
+		lineageTag: 661d8aff-9d2e-46c3-a66d-27ac63c93008
+
+	measure '% no grupo' =
+			divide([valor bruto],
+			    CALCULATE([valor bruto], all(dServicos[codigo_grupo_servico], dServicos[servico])))
+		formatString: 0%;-0%;0%
+		lineageTag: b68db145-1486-4004-9ec0-2e5042e6d48b
+
+	partition 'Medidas Venda' = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+
