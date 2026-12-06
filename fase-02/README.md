@@ -88,8 +88,8 @@ O desenvolvimento está organizado em quatro etapas:
 
 | Entregável | Acesso |
 |:--|:--|
-| Dashboard interativo | ![Em breve](https://img.shields.io/badge/Em_breve-34454C?style=flat-square&logo=powerbi&logoColor=white) |
-| Arquivo Power BI (`.pbix`) e respostas | ![Em breve](https://img.shields.io/badge/Em_breve-34454C?style=flat-square&logo=googledrive&logoColor=white) |
+| Dashboard interativo | [![Power BI](https://img.shields.io/badge/Abrir_dashboard-192D35?style=flat-square&logo=powerbi&logoColor=white)](https://app.powerbi.com/view?r=eyJrIjoiMDJiNjQxZjQtYmI0OS00N2ZmLWEwNTYtNDBiNWQxMmFlYjkyIiwidCI6IjYzOWRiMzdjLWIxODEtNDFmMC05YWQwLTRjOWMzNmE3MjdkYSJ9) |
+| Arquivo Power BI (`.pbix`) e respostas | [![Google Drive](https://img.shields.io/badge/Baixar_arquivo-192D35?style=flat-square&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/1z_Gr0nHuOtkk1g51mxoKaQXCUC4Db5um/view?usp=sharing) |
 
 **Prazo de entrega:** 29 de novembro de 2026, às 23:59.
 
