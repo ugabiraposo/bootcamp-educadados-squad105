@@ -143,6 +143,16 @@
                 }
               ],
               "isToggled": true
+            },
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Alinhador'"
+                  }
+                }
+              ],
+              "isToggled": true
             }
           ]
         }
