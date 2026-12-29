@@ -1,0 +1,139 @@
+table fVendas
+	lineageTag: bd673274-df2f-4210-aa17-b40e079fbefc
+
+	column codigo_venda
+		dataType: int64
+		formatString: 0
+		lineageTag: 81559394-2da4-4421-b7d0-8afbb915fbe3
+		summarizeBy: none
+		sourceColumn: codigo_venda
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1d22ded3-e7ba-4361-867b-410160e0c008
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column codigo_filial
+		dataType: int64
+		formatString: 0
+		lineageTag: 305dae4e-df10-4e92-9694-8bc6335531d6
+		summarizeBy: none
+		sourceColumn: codigo_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: f6df6a2d-e33c-4edd-9fc5-df22ef9dd02c
+		summarizeBy: sum
+		sourceColumn: codigo_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_profissional
+		dataType: int64
+		formatString: 0
+		lineageTag: 210f55e0-6bef-47bf-898b-afd364aab1de
+		summarizeBy: sum
+		sourceColumn: codigo_profissional
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: f95fc70e-8980-45d8-bdfd-87db2f0c7c34
+		summarizeBy: none
+		sourceColumn: codigo_vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_usuario
+		dataType: int64
+		formatString: 0
+		lineageTag: f9fb5516-183f-48cd-8add-81342f790cf7
+		summarizeBy: sum
+		sourceColumn: codigo_usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_midia
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e72fcc1-c98f-4944-8333-464f0e19e58a
+		summarizeBy: sum
+		sourceColumn: codigo_midia
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_bruto
+		dataType: decimal
+		formatString: 0
+		lineageTag: 683669ec-92ae-4115-950b-c872399207d5
+		summarizeBy: sum
+		sourceColumn: valor_bruto
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_desconto
+		dataType: decimal
+		lineageTag: 1a9806e5-fb0b-4fbd-aed3-27bc55a1d9cd
+		summarizeBy: sum
+		sourceColumn: valor_desconto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_liquido
+		dataType: decimal
+		lineageTag: d31a7abe-a0ad-4cb0-bfe3-be75dd841960
+		summarizeBy: sum
+		sourceColumn: valor_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column forma_pagamento
+		dataType: string
+		lineageTag: c19d9edf-1533-4ff2-abaa-3c46bd886ba4
+		summarizeBy: none
+		sourceColumn: forma_pagamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cliente_novo
+		dataType: string
+		lineageTag: f4d5c46c-7bfe-4228-bb0c-a888813921a1
+		summarizeBy: none
+		sourceColumn: cliente_novo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fVendas = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\vendas.xlsx"), null, true),
+				    vendas_Sheet = Source{[Item="vendas",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(vendas_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_venda", Int64.Type}, {"data", type date}, {"codigo_filial", Int64.Type}, {"codigo_cliente", Int64.Type}, {"codigo_profissional", Int64.Type}, {"codigo_vendedor", Int64.Type}, {"codigo_usuario", Int64.Type}, {"codigo_midia", Int64.Type}, {"valor_bruto", Currency.Type}, {"valor_desconto", Currency.Type}, {"valor_liquido", Currency.Type}, {"forma_pagamento", type text}, {"cliente_novo", type text}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

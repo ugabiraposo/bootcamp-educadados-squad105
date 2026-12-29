@@ -1,0 +1,155 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 53.146830000000008
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1866.8216428401804,
+            "y": 388.48638610849156
+          },
+          "nodeIndex": "data_corte",
+          "nodeLineageTag": "f7f51ca2-fda6-47d2-935b-89f60cbda1d4",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1195.9392017666244,
+            "y": 718.95240546632465
+          },
+          "nodeIndex": "dCalendario",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 852.53194682205014,
+            "y": 713.93908300000021
+          },
+          "nodeIndex": "dCidades",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1871.9823778401808,
+            "y": 704.22517110849162
+          },
+          "nodeIndex": "dFeriados",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 435.40780742627624,
+            "y": 697.99503400000015
+          },
+          "nodeIndex": "dFiliais",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 103.14683000000009,
+            "y": 697.99503400000015
+          },
+          "nodeIndex": "dServicos",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1485.6281318401809,
+            "y": 717.24509712779229
+          },
+          "nodeIndex": "dVendedores",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 106.81762682589348,
+            "y": 143.49644100000012
+          },
+          "nodeIndex": "fItens_venda",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1194.6950298753322,
+            "y": 1129.1777052169832
+          },
+          "nodeIndex": "fMetas_valor",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 860.9403841032148,
+            "y": 265.73415000000017
+          },
+          "nodeIndex": "fVendas",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1872.7040169052405,
+            "y": 996.338875434935
+          },
+          "nodeIndex": "Medidas_tempo",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.447393005377734,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

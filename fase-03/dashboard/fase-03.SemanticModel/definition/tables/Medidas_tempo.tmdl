@@ -1,0 +1,74 @@
+table Medidas_tempo
+	lineageTag: 317703c6-e581-4d67-8b27-f452b2f381b0
+
+	measure 'Dias Uteis Filial' =
+			
+			VAR CodigoCidade =
+			    SELECTEDVALUE(dFiliais[codigo_cidade])
+			VAR SabadoUtil =
+			    SELECTEDVALUE(dFiliais[sabado_dia_util])
+			VAR UF =
+			    LOOKUPVALUE(
+			        dCidades[uf],
+			        dCidades[codigo_cidade],
+			        CodigoCidade
+			    )
+			VAR FeriadosAplicaveis =
+			    CALCULATETABLE(
+			        VALUES(dFeriados[data]),
+			        FILTER(
+			            ALL(dFeriados),
+			            dFeriados[abrangencia] = "Nacional"
+			                || (
+			                    dFeriados[abrangencia] = "Estadual"
+			                        && dFeriados[uf] = UF
+			                )
+			                || (
+			                    dFeriados[abrangencia] = "Municipal"
+			                        && dFeriados[codigo_cidade] = CodigoCidade
+			                )
+			        )
+			    )
+			VAR DatasDoPeriodo =
+			    VALUES(dCalendario[data])
+			RETURN
+			    IF(
+			        NOT ISBLANK(CodigoCidade),
+			        COUNTROWS(
+			            FILTER(
+			                DatasDoPeriodo,
+			                VAR DiaSemana =
+			                    WEEKDAY(dCalendario[data], 2)
+			                RETURN
+			                    DiaSemana <> 7
+			                        && (
+			                            SabadoUtil = "Sim"
+			                                || DiaSemana <> 6
+			                        )
+			                        && NOT (
+			                            dCalendario[data] IN FeriadosAplicaveis
+			                        )
+			            )
+			        )
+			    )
+		formatString: 0
+		lineageTag: e507f3bd-8c96-46b4-94ac-35781d23cc14
+
+	column Value
+		isHidden
+		formatString: 0
+		lineageTag: 1db46254-b3fa-4b70-b0d0-1768e5d92c8b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas_tempo = calculated
+		mode: import
+		source =
+				
+				{ BLANK() }
+
+	annotation PBI_Id = 55f1dec5e1cf463fb4f88d65ee5d0d04
+

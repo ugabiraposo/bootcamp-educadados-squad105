@@ -1,0 +1,118 @@
+table dFiliais
+	lineageTag: b0b23ddc-3d71-47cf-96a6-0ed179365b2a
+
+	column codigo_filial
+		dataType: int64
+		formatString: 0
+		lineageTag: afc763f6-3e14-4cff-83f0-a7c3c696dd23
+		summarizeBy: none
+		sourceColumn: codigo_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 92810279-7782-4f22-bf91-7fdb16b2631b
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_abreviado
+		dataType: string
+		lineageTag: e2561cf9-4a31-4895-b8ae-f1bdcff497f2
+		summarizeBy: none
+		sourceColumn: nome_abreviado
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_cidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ccac3ca-934b-4414-8a19-5a47c5f09e3c
+		summarizeBy: none
+		sourceColumn: codigo_cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column regional
+		dataType: string
+		lineageTag: 7c294a52-ad5a-417c-b7b2-be6bf4f69e31
+		summarizeBy: none
+		sourceColumn: regional
+
+		annotation SummarizationSetBy = Automatic
+
+	column cluster
+		dataType: string
+		lineageTag: 4bc1c6ea-b2cc-4d97-bbb8-3e74768b651f
+		summarizeBy: none
+		sourceColumn: cluster
+
+		annotation SummarizationSetBy = Automatic
+
+	column sabado_dia_util
+		dataType: string
+		lineageTag: f4179f8d-f95b-4e53-9ff5-c10c23a08889
+		summarizeBy: none
+		sourceColumn: sabado_dia_util
+
+		annotation SummarizationSetBy = Automatic
+
+	column unidade_ativa
+		dataType: string
+		lineageTag: a8fa933d-77b6-4abc-ab0a-680a673fb719
+		summarizeBy: none
+		sourceColumn: unidade_ativa
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inauguracao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 286490fd-b586-43be-b175-bea734f2b0b7
+		summarizeBy: none
+		sourceColumn: data_inauguracao
+
+		variation Variation
+			isDefault
+			relationship: 75255775-0a74-47e6-b828-31076e062689
+			defaultHierarchy: LocalDateTable_410cfad1-17b4-44f7-9c0d-2a580cbcaf00.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_encerramento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 62112cdc-2038-4455-9ed8-c8125d831c8b
+		summarizeBy: none
+		sourceColumn: data_encerramento
+
+		variation Variation
+			isDefault
+			relationship: c5bef5b8-8fcc-44cb-ab26-bd1200838517
+			defaultHierarchy: LocalDateTable_5f71cb02-01ad-4bde-beb6-694f283f1fdd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dFiliais = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\filiais.xlsx"), null, true),
+				    filiais_Sheet = Source{[Item="filiais",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(filiais_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_filial", Int64.Type}, {"nome", type text}, {"nome_abreviado", type text}, {"codigo_cidade", Int64.Type}, {"regional", type text}, {"cluster", type text}, {"sabado_dia_util", type text}, {"unidade_ativa", type text}, {"data_inauguracao", type date}, {"data_encerramento", type date}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,55 @@
+table dVendedores
+	lineageTag: 236daa3f-6435-4360-a061-98bb2f4fb5f3
+
+	column codigo_vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: fb167eef-7503-44b6-8522-76285218a9cb
+		summarizeBy: none
+		sourceColumn: codigo_vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 18109637-5593-4250-a2f6-d5fdcff33944
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_filial
+		dataType: int64
+		formatString: 0
+		lineageTag: ec70a0b4-c4d3-4177-82a8-71e5b50a85f2
+		summarizeBy: sum
+		sourceColumn: codigo_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8f8fc95c-3a34-4d95-8eff-127065e5eec0
+		summarizeBy: none
+		sourceColumn: ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVendedores = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\vendedores.xlsx"), null, true),
+				    vendedores_Sheet = Source{[Item="vendedores",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(vendedores_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_vendedor", Int64.Type}, {"nome", type text}, {"codigo_filial", Int64.Type}, {"ativo", type logical}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

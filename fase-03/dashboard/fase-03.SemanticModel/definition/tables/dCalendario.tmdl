@@ -1,0 +1,172 @@
+table dCalendario
+	lineageTag: a4cf9fe3-8c8e-46b7-b475-610f6fef7803
+	dataCategory: Time
+
+	column data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 6acf6884-5505-4ce5-b89b-6c3aeca3abbb
+		summarizeBy: none
+		sourceColumn: data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 660d6e9d-1929-4180-a5f9-a3c3b84e0a8a
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_numero
+		dataType: int64
+		formatString: 0
+		lineageTag: b824f6b3-6310-4d47-b265-b9dfc15bbf9e
+		summarizeBy: sum
+		sourceColumn: mes_numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_nome
+		dataType: string
+		lineageTag: 44ef38cf-dd2f-47d5-a504-64a6a6785e40
+		summarizeBy: none
+		sourceColumn: mes_nome
+		sortByColumn: mes_numero
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_abreviado
+		dataType: string
+		lineageTag: 03d552db-ca2a-4c00-b389-e266d9023e13
+		summarizeBy: none
+		sourceColumn: mes_abreviado
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes_ano
+		dataType: string
+		lineageTag: 428336e0-a39c-480f-94a5-c2110c434c75
+		summarizeBy: none
+		sourceColumn: mes_ano
+		sortByColumn: ano_mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_mes
+		dataType: string
+		lineageTag: d8e71c8c-d8c8-4f64-b879-a6afb4143047
+		summarizeBy: none
+		sourceColumn: ano_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: 7feff9a8-5aa2-4130-9176-20dabbc2dc7e
+		summarizeBy: sum
+		sourceColumn: trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana_do_ano
+		dataType: int64
+		formatString: 0
+		lineageTag: ec2b0631-a529-4a71-b567-2ad8456b5d2f
+		summarizeBy: sum
+		sourceColumn: semana_do_ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia
+		dataType: int64
+		formatString: 0
+		lineageTag: f06656a5-0481-457a-9b69-077b1f01d49b
+		summarizeBy: sum
+		sourceColumn: dia
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana_numero
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f09cd87-2327-4b6e-9a55-3789667fdf93
+		summarizeBy: sum
+		sourceColumn: dia_semana_numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana_nome
+		dataType: string
+		lineageTag: 216f4fce-9baf-4192-86fe-e0453c9b5871
+		summarizeBy: none
+		sourceColumn: dia_semana_nome
+		sortByColumn: dia_semana_numero
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column fim_de_semana
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7b9479b7-4d9e-4912-a071-bc8176f58319
+		summarizeBy: none
+		sourceColumn: fim_de_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column feriado_nacional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f2574a82-93bc-4e92-8eb8-e34c183f1537
+		summarizeBy: none
+		sourceColumn: feriado_nacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_feriado_nacional
+		dataType: string
+		lineageTag: d3e3d836-63bc-4b90-af2d-cab48b31383a
+		summarizeBy: none
+		sourceColumn: nome_feriado_nacional
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_util
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c5695de-7467-4779-a28f-1a7cda4cd7b4
+		summarizeBy: none
+		sourceColumn: dia_util
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\calendario.xlsx"), null, true),
+				    calendario_Sheet = Source{[Item="calendario",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(calendario_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"data", type date}, {"ano", Int64.Type}, {"mes_numero", Int64.Type}, {"mes_nome", type text}, {"mes_abreviado", type text}, {"mes_ano", type text}, {"ano_mes", type text}, {"trimestre", Int64.Type}, {"semana_do_ano", Int64.Type}, {"dia", Int64.Type}, {"dia_semana_numero", Int64.Type}, {"dia_semana_nome", type text}, {"fim_de_semana", type logical}, {"feriado_nacional", type logical}, {"nome_feriado_nacional", type text}, {"dia_util", type logical}}),
+				    #"Replaced Value" = Table.ReplaceValue(#"Changed Type","-","/",Replacer.ReplaceText,{"ano_mes"})
+				in
+				    #"Replaced Value"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

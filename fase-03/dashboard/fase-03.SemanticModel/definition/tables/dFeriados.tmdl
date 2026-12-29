@@ -1,0 +1,76 @@
+table dFeriados
+	lineageTag: 6c1fea86-5f6c-4391-bc29-152223b8832e
+
+	column codigo_feriado
+		dataType: int64
+		formatString: 0
+		lineageTag: cd9e54b2-45fd-4b63-a086-42886fbfed6f
+		summarizeBy: sum
+		sourceColumn: codigo_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 75f79937-8d24-4ceb-98b9-6db9efe54797
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variation
+			isDefault
+			relationship: 7b677515-5955-47cc-83e0-7cf29265cce3
+			defaultHierarchy: LocalDateTable_9b6e36cb-eebb-4aa8-9db2-2761864535bf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nome_feriado
+		dataType: string
+		lineageTag: 594eb9cb-ae1f-4272-a587-3081f0d1b948
+		summarizeBy: none
+		sourceColumn: nome_feriado
+
+		annotation SummarizationSetBy = Automatic
+
+	column abrangencia
+		dataType: string
+		lineageTag: 903dbebe-cd99-4b3b-9458-f7e7b2dfbd9b
+		summarizeBy: none
+		sourceColumn: abrangencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: b2b2fae9-c45b-46c7-a448-e95d790f3439
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_cidade
+		dataType: int64
+		formatString: 0
+		lineageTag: d38fedc9-98eb-483f-99b6-55746b230028
+		summarizeBy: sum
+		sourceColumn: codigo_cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFeriados = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\feriados.xlsx"), null, true),
+				    feriados_Sheet = Source{[Item="feriados",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(feriados_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_feriado", Int64.Type}, {"data", type date}, {"nome_feriado", type text}, {"abrangencia", type text}, {"uf", type text}, {"codigo_cidade", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "fase-03"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cd0e7997-f353-4a3e-8d17-9516d371f9fb"
+  }
+}
