@@ -74,11 +74,6 @@ table dFiliais
 		summarizeBy: none
 		sourceColumn: data_inauguracao
 
-		variation Variation
-			isDefault
-			relationship: 75255775-0a74-47e6-b828-31076e062689
-			defaultHierarchy: LocalDateTable_410cfad1-17b4-44f7-9c0d-2a580cbcaf00.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -89,11 +84,6 @@ table dFiliais
 		lineageTag: 62112cdc-2038-4455-9ed8-c8125d831c8b
 		summarizeBy: none
 		sourceColumn: data_encerramento
-
-		variation Variation
-			isDefault
-			relationship: c5bef5b8-8fcc-44cb-ab26-bd1200838517
-			defaultHierarchy: LocalDateTable_5f71cb02-01ad-4bde-beb6-694f283f1fdd.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 

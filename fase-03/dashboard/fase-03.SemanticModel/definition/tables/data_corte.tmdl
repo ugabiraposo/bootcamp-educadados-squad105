@@ -8,11 +8,6 @@ table data_corte
 		isNameInferred
 		sourceColumn: [data]
 
-		variation Variation
-			isDefault
-			relationship: 56d8add4-bee3-468f-9d21-faae5423e0ad
-			defaultHierarchy: LocalDateTable_8328d09b-42ca-4127-ab53-1fe5024f9c56.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 	partition data_corte = calculated

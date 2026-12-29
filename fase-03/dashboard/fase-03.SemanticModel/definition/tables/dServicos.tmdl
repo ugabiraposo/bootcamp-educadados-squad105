@@ -31,7 +31,7 @@ table dServicos
 		dataType: decimal
 		formatString: 0
 		lineageTag: 249dbb20-060f-416a-80f3-c49048dfb5ea
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: valor_tabela
 
 		annotation SummarizationSetBy = Automatic

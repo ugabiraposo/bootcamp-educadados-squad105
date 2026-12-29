@@ -1,0 +1,35 @@
+table dGrupos_servico
+	lineageTag: 7dd32cb9-06c8-4757-a141-3d623791e58d
+
+	column codigo_grupo_servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 9de09af1-9435-4044-8579-041d3f009c28
+		summarizeBy: none
+		sourceColumn: codigo_grupo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column grupo_servico
+		dataType: string
+		lineageTag: 7a15b2c6-7805-4190-8e12-e939051c13a4
+		summarizeBy: none
+		sourceColumn: grupo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dGrupos_servico = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\grupos_servico.xlsx"), null, true),
+				    grupos_servico_Sheet = Source{[Item="grupos_servico",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(grupos_servico_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_grupo_servico", Int64.Type}, {"grupo_servico", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

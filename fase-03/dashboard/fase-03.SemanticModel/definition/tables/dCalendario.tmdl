@@ -48,6 +48,9 @@ table dCalendario
 		lineageTag: 03d552db-ca2a-4c00-b389-e266d9023e13
 		summarizeBy: none
 		sourceColumn: mes_abreviado
+		sortByColumn: mes_numero
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

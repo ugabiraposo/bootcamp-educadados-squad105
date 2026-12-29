@@ -17,11 +17,6 @@ table dFeriados
 		summarizeBy: none
 		sourceColumn: data
 
-		variation Variation
-			isDefault
-			relationship: 7b677515-5955-47cc-83e0-7cf29265cce3
-			defaultHierarchy: LocalDateTable_9b6e36cb-eebb-4aa8-9db2-2761864535bf.'Date Hierarchy'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

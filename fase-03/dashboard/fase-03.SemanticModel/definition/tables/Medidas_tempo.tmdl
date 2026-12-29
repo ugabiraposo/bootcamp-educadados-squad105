@@ -4,20 +4,24 @@ table Medidas_tempo
 	measure 'Dias Uteis Filial' =
 			
 			VAR CodigoCidade =
-			    SELECTEDVALUE(dFiliais[codigo_cidade])
+			    SELECTEDVALUE ( dFiliais[codigo_cidade] )
 			VAR SabadoUtil =
-			    SELECTEDVALUE(dFiliais[sabado_dia_util])
+			    SELECTEDVALUE ( dFiliais[sabado_dia_util] )
+			VAR Abertura =
+			    SELECTEDVALUE ( dFiliais[data_inauguracao] )
+			VAR Encerramento =
+			    SELECTEDVALUE ( dFiliais[data_encerramento] )
 			VAR UF =
-			    LOOKUPVALUE(
+			    LOOKUPVALUE (
 			        dCidades[uf],
 			        dCidades[codigo_cidade],
 			        CodigoCidade
 			    )
 			VAR FeriadosAplicaveis =
-			    CALCULATETABLE(
-			        VALUES(dFeriados[data]),
-			        FILTER(
-			            ALL(dFeriados),
+			    CALCULATETABLE (
+			        VALUES ( dFeriados[data] ),
+			        FILTER (
+			            ALL ( dFeriados ),
 			            dFeriados[abrangencia] = "Nacional"
 			                || (
 			                    dFeriados[abrangencia] = "Estadual"
@@ -30,25 +34,33 @@ table Medidas_tempo
 			        )
 			    )
 			VAR DatasDoPeriodo =
-			    VALUES(dCalendario[data])
+			    VALUES ( dCalendario[data] )
 			RETURN
-			    IF(
-			        NOT ISBLANK(CodigoCidade),
-			        COUNTROWS(
-			            FILTER(
-			                DatasDoPeriodo,
-			                VAR DiaSemana =
-			                    WEEKDAY(dCalendario[data], 2)
-			                RETURN
-			                    DiaSemana <> 7
-			                        && (
-			                            SabadoUtil = "Sim"
-			                                || DiaSemana <> 6
-			                        )
-			                        && NOT (
-			                            dCalendario[data] IN FeriadosAplicaveis
-			                        )
-			            )
+			    IF (
+			        HASONEVALUE ( dFiliais[codigo_filial] ),
+			        COALESCE (
+			            COUNTROWS (
+			                FILTER (
+			                    DatasDoPeriodo,
+			                    VAR DiaSemana =
+			                        WEEKDAY ( dCalendario[data], 2 )
+			                    RETURN
+			                        DiaSemana <> 7
+			                            && (
+			                                SabadoUtil = "Sim"
+			                                    || DiaSemana <> 6
+			                            )
+			                            && NOT (
+			                                dCalendario[data] IN FeriadosAplicaveis
+			                            )
+			                            && dCalendario[data] >= Abertura
+			                            && (
+			                                ISBLANK ( Encerramento )
+			                                    || dCalendario[data] <= Encerramento
+			                            )
+			                )
+			            ),
+			            0
 			        )
 			    )
 		formatString: 0

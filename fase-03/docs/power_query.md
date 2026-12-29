@@ -2,8 +2,6 @@
 
 Esta documentação apresenta apenas o que mudou na preparação dos dados da Fase 03. As colunas, os tipos e as chaves já descritos no dicionário de dados (`00_dicionario_de_dados.xlsx`) e na documentação das fases anteriores não são repetidos aqui.
 
-<!-- inserir print: ![Tratamento](./capturas/power_query.png) -->
-
 > **observação:** a tipagem e os nomes das colunas seguem o dicionário de dados repassado pela Educadados, filtrando a coluna "A partir da" por **Fase 3**.
 
 ---
@@ -12,7 +10,7 @@ Esta documentação apresenta apenas o que mudou na preparação dos dados da Fa
 
 | Item | Fase 02 | Fase 03 | Motivo |
 | --- | --- | --- | --- |
-| Quantidade de bases | 12 planilhas | 13 planilhas | Inclusão de `feriados.xlsx` |
+| Arquivos da fase | 12 planilhas | 13 planilhas | Inclusão de `feriados.xlsx`; o modelo desta entrega carrega 10 consultas |
 | Nova consulta | `fOrcamentos` e `dFuncionarios` | `dFeriados` | Calendário real de dias úteis por filial |
 | Tabela de controle | — | `data_corte` | Selecionar o “hoje” do painel sem filtrar o período |
 
@@ -39,6 +37,12 @@ Pontos conferidos:
 > - feriados estaduais valem para as filiais da UF indicada;
 > - feriados municipais valem apenas para as filiais do `codigo_cidade` indicado;
 > - a aplicação dessas regras acontece na medida `Dias Uteis Filial`, documentada em [`medidas.md`](medidas.md).
+
+---
+
+## Tabela de grupos de serviço
+
+A consulta `dGrupos_servico` foi carregada de `dados/grupos_servico.xlsx`, com código como número inteiro e nome como texto, e relacionada a `dServicos[codigo_grupo_servico]` para o filtro por grupo de serviço.
 
 ---
 
