@@ -1,0 +1,24 @@
+table data_corte
+	lineageTag: f7f51ca2-fda6-47d2-935b-89f60cbda1d4
+
+	column data
+		formatString: General Date
+		lineageTag: a88233bc-df34-4cb3-af27-baa40e54aeac
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [data]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition data_corte = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				    VALUES(dCalendario[data]),
+				    "data",
+				    dCalendario[data]
+				)
+
+	annotation PBI_Id = c9a036d95bd54bfa8f430f99cd592f0a
+

@@ -1,0 +1,55 @@
+table dServicos
+	lineageTag: e9881281-3f20-4044-aff4-6e3400d7b9a0
+
+	column codigo_servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 32df5286-b74f-48d2-aab0-abc62ec5f269
+		summarizeBy: none
+		sourceColumn: codigo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column servico
+		dataType: string
+		lineageTag: e0c40518-594d-486d-9949-4fd8ec50fec4
+		summarizeBy: none
+		sourceColumn: servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_grupo_servico
+		dataType: int64
+		formatString: 0
+		lineageTag: c62f3f1f-2837-4800-b1ec-3fc34b24f11c
+		summarizeBy: none
+		sourceColumn: codigo_grupo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_tabela
+		dataType: decimal
+		formatString: 0
+		lineageTag: 249dbb20-060f-416a-80f3-c49048dfb5ea
+		summarizeBy: sum
+		sourceColumn: valor_tabela
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dServicos = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\servicos.xlsx"), null, true),
+				    servicos_Sheet = Source{[Item="servicos",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(servicos_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_servico", Int64.Type}, {"servico", type text}, {"codigo_grupo_servico", Int64.Type}, {"valor_tabela", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

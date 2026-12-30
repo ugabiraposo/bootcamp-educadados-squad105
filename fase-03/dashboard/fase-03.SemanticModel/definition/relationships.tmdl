@@ -1,0 +1,40 @@
+relationship 85b5cf56-9633-154b-131b-019d845434bd
+	fromColumn: fVendas.data
+	toColumn: dCalendario.data
+
+relationship 56a12f86-5810-20ea-dbe3-836feb859b19
+	fromColumn: fMetas_valor.mes
+	toColumn: dCalendario.data
+
+relationship 479d8111-bec9-a137-46df-491b884c1b78
+	fromColumn: fVendas.codigo_filial
+	toColumn: dFiliais.codigo_filial
+
+relationship ae9a74fa-f5af-cdb7-ceeb-aeae850436d8
+	fromColumn: fMetas_valor.codigo_filial
+	toColumn: dFiliais.codigo_filial
+
+relationship 1b1c5a63-7fc0-3392-38ce-ca62cd0f79ca
+	fromColumn: fVendas.codigo_vendedor
+	toColumn: dVendedores.codigo_vendedor
+
+relationship 791b9130-1742-ee7c-830d-703d888776ef
+	fromColumn: fMetas_valor.codigo_vendedor
+	toColumn: dVendedores.codigo_vendedor
+
+relationship 4b3011e5-01cb-5452-1f7e-41c78c25989f
+	fromColumn: fItens_venda.codigo_servico
+	toColumn: dServicos.codigo_servico
+
+relationship 0d9ff000-1588-2289-35d2-303935898bce
+	fromColumn: fItens_venda.codigo_venda
+	toColumn: fVendas.codigo_venda
+
+relationship 572b2d96-5ef2-5224-843b-36d26d079159
+	fromColumn: dFiliais.codigo_cidade
+	toColumn: dCidades.codigo_cidade
+
+relationship ff39a8d2-903c-2da8-c4fd-8e6f697f6499
+	fromColumn: dServicos.codigo_grupo_servico
+	toColumn: dGrupos_servico.codigo_grupo_servico
+

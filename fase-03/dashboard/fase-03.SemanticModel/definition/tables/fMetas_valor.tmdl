@@ -1,0 +1,103 @@
+table fMetas_valor
+	lineageTag: 2e261f96-3646-4251-bb0d-9f32fcd8c363
+
+	column codigo_meta_valor
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b092bfb-fef4-4cdc-8086-e6c61c0a0e3f
+		summarizeBy: sum
+		sourceColumn: codigo_meta_valor
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_filial
+		dataType: int64
+		formatString: 0
+		lineageTag: 688de280-87c9-44cb-8e41-7fd2a864c252
+		summarizeBy: none
+		sourceColumn: codigo_filial
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: edb11c76-f33d-45f6-a9f7-52f4275b6091
+		summarizeBy: none
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column nivel
+		dataType: string
+		lineageTag: 61d8191f-2b60-4f9c-a2f8-92282824a0f0
+		summarizeBy: none
+		sourceColumn: nivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_grupo_servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 03cdcfef-a2df-4de4-84a0-46e73200abcc
+		summarizeBy: sum
+		sourceColumn: codigo_grupo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_servico
+		dataType: int64
+		formatString: 0
+		lineageTag: 490d243e-5de5-4ff4-b8df-70dd8cd31fb1
+		summarizeBy: sum
+		sourceColumn: codigo_servico
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_vendedor
+		dataType: int64
+		formatString: 0
+		lineageTag: 65c170e3-d1e5-4d23-954b-48c67f55f221
+		summarizeBy: none
+		sourceColumn: codigo_vendedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo_profissional
+		dataType: int64
+		formatString: 0
+		lineageTag: ece3053c-3021-417c-a27e-27be12bf01fa
+		summarizeBy: sum
+		sourceColumn: codigo_profissional
+
+		annotation SummarizationSetBy = Automatic
+
+	column meta_valor
+		dataType: decimal
+		lineageTag: dfa349d9-dc3e-41ed-9f5f-72174a9d5647
+		summarizeBy: sum
+		sourceColumn: meta_valor
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fMetas_valor = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\metas_valor.xlsx"), null, true),
+				    metas_valor_Sheet = Source{[Item="metas_valor",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(metas_valor_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_meta_valor", Int64.Type}, {"codigo_filial", Int64.Type}, {"mes", type date}, {"nivel", type text}, {"codigo_grupo_servico", Int64.Type}, {"codigo_servico", Int64.Type}, {"codigo_vendedor", Int64.Type}, {"codigo_profissional", Int64.Type}, {"meta_valor", Currency.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

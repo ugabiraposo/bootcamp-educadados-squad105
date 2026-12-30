@@ -1,0 +1,90 @@
+table dCidades
+	lineageTag: 7356b766-d2b1-4891-a28c-62412403a7ab
+
+	column codigo_cidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 06dbdf55-c856-4025-8e7f-ba4607a92933
+		summarizeBy: none
+		sourceColumn: codigo_cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column cidade
+		dataType: string
+		lineageTag: e85bf6ef-3b72-4c66-a6df-85d826cc729f
+		summarizeBy: none
+		sourceColumn: cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column uf
+		dataType: string
+		lineageTag: 14b4ac25-721c-4e88-a791-7aa3e4b549e4
+		summarizeBy: none
+		sourceColumn: uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column estado
+		dataType: string
+		lineageTag: 3c6979fc-8b91-4de7-9327-91b631e6aadb
+		summarizeBy: none
+		sourceColumn: estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: cda8c092-606f-4cd4-95b3-ad423a00dfca
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: f4356ef4-5997-4723-9119-ebb9af2338f8
+		summarizeBy: none
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 77c7370b-dfe5-4409-a071-78c190ab2508
+		summarizeBy: none
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column populacao_aprox
+		dataType: int64
+		formatString: 0
+		lineageTag: 827e6289-9b5c-4c5c-9474-15e7884af80f
+		summarizeBy: none
+		sourceColumn: populacao_aprox
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCidades = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\squad105\dados\cidades.xlsx"), null, true),
+				    cidades_Sheet = Source{[Item="cidades",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(cidades_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"codigo_cidade", Int64.Type}, {"cidade", type text}, {"uf", type text}, {"estado", type text}, {"regiao", type text}, {"latitude", type number}, {"longitude", type number}, {"populacao_aprox", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fVendas","fItens_venda","fMetas_valor","dCalendario","dFiliais","dCidades","dVendedores","dServicos","dFeriados","dGrupos_servico"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table fVendas
+ref table fItens_venda
+ref table fMetas_valor
+ref table dCalendario
+ref table dFiliais
+ref table dCidades
+ref table dVendedores
+ref table dServicos
+ref table dFeriados
+ref table data_corte
+ref table Medidas_tempo
+ref table dGrupos_servico
+
+ref cultureInfo en-US
+
