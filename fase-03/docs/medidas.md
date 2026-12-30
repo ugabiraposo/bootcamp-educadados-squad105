@@ -59,26 +59,29 @@ VAR DatasDoPeriodo =
 RETURN
     IF (
         HASONEVALUE ( dFiliais[codigo_filial] ),
-        COUNTROWS (
-            FILTER (
-                DatasDoPeriodo,
-                VAR DiaSemana =
-                    WEEKDAY ( dCalendario[data], 2 )
-                RETURN
-                    DiaSemana <> 7
-                        && (
-                            SabadoUtil = "Sim"
-                                || DiaSemana <> 6
-                        )
-                        && NOT (
-                            dCalendario[data] IN FeriadosAplicaveis
-                        )
-                        && dCalendario[data] >= Abertura
-                        && (
-                            ISBLANK ( Encerramento )
-                                || dCalendario[data] <= Encerramento
-                        )
-            )
+        COALESCE (
+            COUNTROWS (
+                FILTER (
+                    DatasDoPeriodo,
+                    VAR DiaSemana =
+                        WEEKDAY ( dCalendario[data], 2 )
+                    RETURN
+                        DiaSemana <> 7
+                            && (
+                                SabadoUtil = "Sim"
+                                    || DiaSemana <> 6
+                            )
+                            && NOT (
+                                dCalendario[data] IN FeriadosAplicaveis
+                            )
+                            && dCalendario[data] >= Abertura
+                            && (
+                                ISBLANK ( Encerramento )
+                                    || dCalendario[data] <= Encerramento
+                            )
+                )
+            ),
+            0
         )
     )
 ```
